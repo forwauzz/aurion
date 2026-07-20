@@ -129,7 +129,7 @@ export function WaitlistForm() {
       <Button
         type="submit"
         disabled={form.formState.isSubmitting}
-        className="h-10 w-full rounded-none bg-[#0B1F3A] text-[#F5F4F0] hover:bg-[#0B1F3A]/85 sm:w-auto sm:min-w-[200px]"
+        className="h-11 w-full rounded-lg bg-secondary font-mono text-[15px] font-medium text-on-secondary hover:bg-secondary/90 sm:w-auto sm:min-w-[200px]"
       >
         {form.formState.isSubmitting ? t("submitting") : t("submit")}
       </Button>

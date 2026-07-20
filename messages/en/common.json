@@ -1,21 +1,37 @@
 {
-  "brand": "Aurion",
+  "brand": "PeriTwin",
+  "company": "Aurion Intelligence",
   "nav": {
     "home": "Home",
-    "product": "Product",
-    "solutions": "Solutions",
-    "pricing": "Pricing",
-    "bookDemo": "Book a demo",
-    "login": "Login",
-    "startFree": "Start free"
+    "continuum": "Continuum",
+    "platform": "Platform",
+    "workbench": "Workbench",
+    "colleague": "Digital Colleague",
+    "requestDemo": "Request demo",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "footer": {
-    "tagline": "Clinical AI documentation — grounded in the encounter.",
-    "copyright": "© {year} {company}. All rights reserved.",
-    "pricing": "Pricing",
-    "product": "Product",
-    "solutions": "Solutions",
-    "bookDemo": "Book a demo",
-    "contactSales": "Contact sales"
+    "tagline": "Your clinical digital twin. Ask Peri.",
+    "copyright": "© {year} {company}. PeriTwin AI. Clinical intelligence for the future of care.",
+    "platform": {
+      "title": "Platform",
+      "digitalTwin": "Digital twin core",
+      "diagnostics": "AI diagnostics",
+      "continuum": "Journey continuum",
+      "interoperability": "Interoperability"
+    },
+    "resources": {
+      "title": "Resources",
+      "privacy": "Privacy policy",
+      "terms": "Terms of service",
+      "caseStudies": "Case studies",
+      "support": "Support"
+    },
+    "subscribe": {
+      "title": "Stay in the loop",
+      "body": "Join the pilot list to receive our quarterly clinical insight report.",
+      "submit": "Join the waitlist"
+    }
   }
 }

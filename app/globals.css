@@ -3,129 +3,259 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Design system: "Clinical Intelligence" (PeriTwin / Ask Peri).
+ * Token names and values mirror stitch_clinical_intelligence_ai_assistant/DESIGN.md.
+ */
 :root {
-  /* ── Core palette ── */
-  --background:          #F5F4F0;   /* warm off-white — less clinical blue-white */
-  --foreground:          #111111;
-  --card:                #FAFAF8;
-  --card-foreground:     #111111;
-  --popover:             #FAFAF8;
-  --popover-foreground:  #111111;
-  --primary:             #0B1F3A;
-  --primary-foreground:  #F5F4F0;
-  --secondary:           #EDECE8;
-  --secondary-foreground:#111111;
-  --muted:               #E4E2DC;
-  --muted-foreground:    #5c5c58;
-  --accent:              #C6A75E;
-  --accent-foreground:   #0B1F3A;
-  --destructive:         oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border:              #D8D5CC;
-  --input:               #D8D5CC;
-  --ring:                #C6A75E;
+  /* ── Surfaces (tonal layering: surface → container-lowest is the "pop forward" card) ── */
+  --surface:                    #fbf8ff;
+  --surface-dim:                #dad9e5;
+  --surface-bright:             #fbf8ff;
+  --surface-container-lowest:   #ffffff;
+  --surface-container-low:      #f3f2fe;
+  --surface-container:          #eeedf9;
+  --surface-container-high:     #e8e7f3;
+  --surface-container-highest:  #e2e1ed;
+  --surface-variant:            #e2e1ed;
+  --surface-tint:               #294fdb;
+  --on-surface:                 #1a1b23;
+  --on-surface-variant:         #444655;
+  --inverse-surface:            #2f3039;
+  --inverse-on-surface:         #f1effb;
 
-  /* ── Charts ── */
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  /* ── Outlines — 1px / 1.5px strokes only ── */
+  --outline:                    #747686;
+  --outline-variant:            #c4c5d7;
 
-  /* ── Radius — Apple-like subtle rounding ── */
-  --radius: 0.25rem;
+  /* ── Medical Blue — stability, established healthcare standards ── */
+  --primary:                    #264dd9;
+  --on-primary:                 #ffffff;
+  --primary-container:          #4568f3;
+  --on-primary-container:       #fffbff;
+  --inverse-primary:            #b8c3ff;
+  --primary-fixed:              #dde1ff;
+  --primary-fixed-dim:          #b8c3ff;
+  --on-primary-fixed:           #001355;
+  --on-primary-fixed-variant:   #0035bd;
+
+  /* ── AI Violet — digital twin, predictive insight ── */
+  --secondary:                  #5c45c7;
+  --on-secondary:               #ffffff;
+  --secondary-container:        #7560e2;
+  --on-secondary-container:     #fffbff;
+  --secondary-fixed:            #e5deff;
+  --secondary-fixed-dim:        #c9bfff;
+  --on-secondary-fixed:         #1a0063;
+  --on-secondary-fixed-variant: #462cb1;
+
+  /* ── Tertiary ── */
+  --tertiary:                   #3b52be;
+  --on-tertiary:                #ffffff;
+  --tertiary-container:         #566cd9;
+  --on-tertiary-container:      #fffbff;
+  --tertiary-fixed:             #dee1ff;
+  --tertiary-fixed-dim:         #bac3ff;
+  --on-tertiary-fixed:          #001159;
+  --on-tertiary-fixed-variant:  #223aa8;
+
+  /* ── Error ── */
+  --error:                      #ba1a1a;
+  --on-error:                   #ffffff;
+  --error-container:            #ffdad6;
+  --on-error-container:         #93000a;
+
+  /* ── shadcn/ui semantic aliases — keeps components/ui/* on-brand ── */
+  --background:             var(--surface);
+  --foreground:             var(--on-surface);
+  --card:                   var(--surface-container-lowest);
+  --card-foreground:        var(--on-surface);
+  --popover:                var(--surface-container-lowest);
+  --popover-foreground:     var(--on-surface);
+  --primary-foreground:     var(--on-primary);
+  --secondary-foreground:   var(--on-secondary);
+  --muted:                  var(--surface-container);
+  --muted-foreground:       var(--on-surface-variant);
+  --accent:                 var(--secondary);
+  --accent-foreground:      var(--on-secondary);
+  --destructive:            var(--error);
+  --destructive-foreground: var(--on-error);
+  --border:                 var(--outline-variant);
+  --input:                  var(--outline-variant);
+  --ring:                   var(--primary);
+
+  /* ── Charts — Medical Blue for actual data, AI Violet for predicted ── */
+  --chart-1: #264dd9;
+  --chart-2: #5c45c7;
+  --chart-3: #3b52be;
+  --chart-4: #7560e2;
+  --chart-5: #b8c3ff;
+
+  /* ── Radius — 8px standard, 24px for major modules ── */
+  --radius: 0.5rem;
 
   /* ── Sidebar ── */
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-
-  /* ── Custom design tokens ── */
-  --surface-dark:        #0B1F3A;
-  --surface-charcoal:    #1a1a18;
-  --accent-line:         #0B1F3A;  /* Legora-style nav underline */
+  --sidebar:                    var(--surface-container-low);
+  --sidebar-foreground:         var(--on-surface);
+  --sidebar-primary:            var(--primary);
+  --sidebar-primary-foreground: var(--on-primary);
+  --sidebar-accent:             var(--surface-container);
+  --sidebar-accent-foreground:  var(--on-surface);
+  --sidebar-border:             var(--outline-variant);
+  --sidebar-ring:               var(--primary);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  --surface:                    #131318;
+  --surface-dim:                #131318;
+  --surface-bright:             #39383f;
+  --surface-container-lowest:   #0e0e13;
+  --surface-container-low:      #1b1b21;
+  --surface-container:          #1f1f25;
+  --surface-container-high:     #2a2930;
+  --surface-container-highest:  #35343b;
+  --surface-variant:            #45464f;
+  --on-surface:                 #e4e1e9;
+  --on-surface-variant:         #c6c5d0;
+  --inverse-surface:            #e4e1e9;
+  --inverse-on-surface:         #303036;
+  --outline:                    #90909a;
+  --outline-variant:            #45464f;
+  --primary:                    #b8c3ff;
+  --on-primary:                 #002088;
+  --primary-container:          #4568f3;
+  --secondary:                  #c9bfff;
+  --on-secondary:               #2f1379;
+  --secondary-container:        #7560e2;
+  --tertiary:                   #bac3ff;
+  --on-tertiary:                #001d86;
+  --tertiary-container:         #566cd9;
+  --error:                      #ffb4ab;
+  --on-error:                   #690005;
 }
 
 @theme inline {
-  --font-sans:  var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, serif;
-  --font-mono:  'Geist Mono', 'Geist Mono Fallback';
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
+  /* ── Typography: Hanken Grotesk (headlines) · Inter (body) · JetBrains Mono (data) ── */
+  --font-sans:     var(--font-inter), system-ui, sans-serif;
+  --font-display:  var(--font-hanken), system-ui, sans-serif;
+  --font-mono:     var(--font-jetbrains-mono), ui-monospace, monospace;
+  /* Legacy — still referenced by the internal prototype app, not by the landing page. */
+  --font-serif:    Georgia, 'Times New Roman', serif;
+
+  /* ── Type scale ── */
+  --text-display-lg: 3.75rem;
+  --text-display-lg--line-height: 4.25rem;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 700;
+  --text-headline-lg: 2.5rem;
+  --text-headline-lg--line-height: 3rem;
+  --text-headline-lg--letter-spacing: -0.01em;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 2.25rem;
+  --text-headline-md--font-weight: 600;
+  --text-body-lg: 1.25rem;
+  --text-body-lg--line-height: 2rem;
+  --text-body-md: 1.125rem;
+  --text-body-md--line-height: 1.75rem;
+  --text-label-md: 1rem;
+  --text-label-md--line-height: 1.5rem;
+  --text-label-md--font-weight: 500;
+
+  /* ── Colors ── */
+  --color-surface:                   var(--surface);
+  --color-surface-dim:               var(--surface-dim);
+  --color-surface-bright:            var(--surface-bright);
+  --color-surface-container-lowest:  var(--surface-container-lowest);
+  --color-surface-container-low:     var(--surface-container-low);
+  --color-surface-container:         var(--surface-container);
+  --color-surface-container-high:    var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-variant:           var(--surface-variant);
+  --color-on-surface:                var(--on-surface);
+  --color-on-surface-variant:        var(--on-surface-variant);
+  --color-inverse-surface:           var(--inverse-surface);
+  --color-inverse-on-surface:        var(--inverse-on-surface);
+  --color-outline:                   var(--outline);
+  --color-outline-variant:           var(--outline-variant);
+
+  --color-primary:                   var(--primary);
+  --color-on-primary:                var(--on-primary);
+  --color-primary-container:         var(--primary-container);
+  --color-on-primary-container:      var(--on-primary-container);
+  --color-primary-fixed:             var(--primary-fixed);
+  --color-primary-fixed-dim:         var(--primary-fixed-dim);
+  --color-on-primary-fixed:          var(--on-primary-fixed);
+  --color-on-primary-fixed-variant:  var(--on-primary-fixed-variant);
+
+  --color-secondary:                 var(--secondary);
+  --color-on-secondary:              var(--on-secondary);
+  --color-secondary-container:       var(--secondary-container);
+  --color-secondary-fixed:           var(--secondary-fixed);
+  --color-secondary-fixed-dim:       var(--secondary-fixed-dim);
+
+  --color-tertiary:                  var(--tertiary);
+  --color-on-tertiary:               var(--on-tertiary);
+  --color-tertiary-container:        var(--tertiary-container);
+  --color-tertiary-fixed:            var(--tertiary-fixed);
+
+  --color-error:                     var(--error);
+  --color-on-error:                  var(--on-error);
+  --color-error-container:           var(--error-container);
+  --color-on-error-container:        var(--on-error-container);
+
+  /* shadcn aliases */
+  --color-background:            var(--background);
+  --color-foreground:            var(--foreground);
+  --color-card:                  var(--card);
+  --color-card-foreground:       var(--card-foreground);
+  --color-popover:               var(--popover);
+  --color-popover-foreground:    var(--popover-foreground);
+  --color-primary-foreground:    var(--primary-foreground);
+  --color-secondary-foreground:  var(--secondary-foreground);
+  --color-muted:                 var(--muted);
+  --color-muted-foreground:      var(--muted-foreground);
+  --color-accent:                var(--accent);
+  --color-accent-foreground:     var(--accent-foreground);
+  --color-destructive:           var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+  --color-border:                var(--border);
+  --color-input:                 var(--input);
+  --color-ring:                  var(--ring);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar:                       var(--sidebar);
+  --color-sidebar-foreground:            var(--sidebar-foreground);
+  --color-sidebar-primary:               var(--sidebar-primary);
+  --color-sidebar-primary-foreground:    var(--sidebar-primary-foreground);
+  --color-sidebar-accent:                var(--sidebar-accent);
+  --color-sidebar-accent-foreground:     var(--sidebar-accent-foreground);
+  --color-sidebar-border:                var(--sidebar-border);
+  --color-sidebar-ring:                  var(--sidebar-ring);
+
+  /* ── Radius — buttons 12px, cards 24px ── */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-medical: 1.5rem;
+
+  /* ── Spacing — 8px step system ── */
+  --spacing-unit-1:  4px;
+  --spacing-unit-2:  8px;
+  --spacing-unit-3:  12px;
+  --spacing-unit-4:  16px;
+  --spacing-unit-6:  24px;
+  --spacing-unit-8:  32px;
+  --spacing-unit-12: 48px;
+  --spacing-unit-16: 64px;
+  --spacing-gutter:  24px;
+  --spacing-margin-mobile:  16px;
+  --spacing-margin-desktop: 48px;
 }
 
 @layer base {
@@ -133,50 +263,64 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-surface text-on-surface;
     font-feature-settings: "kern" 1, "liga" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Smooth scroll */
   html {
     scroll-behavior: smooth;
+    /* Offset anchor targets so the fixed glass nav doesn't cover section headings. */
+    scroll-padding-top: 6rem;
   }
 
-  /* Image rendering */
   img {
     display: block;
   }
 }
 
-/* ── Utility: section divider line (gold, thin) ── */
-.divider-gold {
-  display: block;
-  width: 40px;
-  height: 1px;
-  background-color: var(--accent);
+/*
+ * Elevation. No heavy shadows — depth comes from tonal layering plus a very
+ * large, ultra-soft shadow tinted blue to stay in color harmony.
+ */
+.card-shadow {
+  box-shadow: 0 20px 50px rgba(0, 35, 149, 0.08);
 }
 
-/* ── Capture pulse — used on live-recording indicators ── */
-@keyframes capturePulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.4; transform: scale(0.85); }
-}
-.capture-pulse {
-  animation: capturePulse 2s ease-in-out infinite;
-}
-
-/* ── Slow drift — subtle background parallax feel ── */
-@keyframes slowDrift {
-  0%   { transform: scale(1)    translateY(0); }
-  50%  { transform: scale(1.03) translateY(-8px); }
-  100% { transform: scale(1)    translateY(0); }
-}
-.slow-drift {
-  animation: slowDrift 14s ease-in-out infinite;
+/* Glassmorphism — high-end medical equipment, not frosted plastic. */
+.glass-panel {
+  background-color: rgb(255 255 255 / 0.7);
+  /* Standard property only — adding the -webkit- alias here makes Lightning CSS
+     collapse the pair and emit the prefixed one alone, which drops the blur. */
+  backdrop-filter: blur(20px);
+  border: 1px solid rgb(255 255 255 / 0.6);
 }
 
-/* ── Utility: hides scrollbar but keeps scrollability ── */
+/* Continuum connector line — data flowing across the care journey. */
+.journey-line {
+  background: linear-gradient(
+    90deg,
+    var(--primary) 0%,
+    var(--secondary) 50%,
+    var(--tertiary) 100%
+  );
+}
+
+/* Active-AI indicator. Signals processing without demanding attention. */
+@keyframes aiPulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%      { opacity: 0.6; transform: scale(0.92); }
+}
+.ai-pulse {
+  animation: aiPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ai-pulse { animation: none; }
+}
+
+/* Hides scrollbar but keeps scrollability. */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

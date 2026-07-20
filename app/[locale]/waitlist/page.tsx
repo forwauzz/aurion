@@ -31,7 +31,7 @@ export default async function WaitlistPage({ params }: Props) {
         <p className="mb-3 text-[9px] font-medium tracking-[0.35em] text-muted-foreground/50 uppercase">
           {t("eyebrow")}
         </p>
-        <h1 className="font-[family-name:var(--font-playfair)] text-3xl font-normal tracking-tight text-foreground md:text-4xl">
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
           {t("title")}
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
