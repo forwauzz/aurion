@@ -40,31 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ],
     },
     generator: "v0.app",
-    icons: {
-      icon: [
-        {
-          url: "/icon-16x16",
-          sizes: "16x16",
-          type: "image/png",
-        },
-        {
-          url: "/icon-32x32",
-          sizes: "32x32",
-          type: "image/png",
-        },
-        {
-          url: "/icon.svg",
-          type: "image/svg+xml",
-        },
-      ],
-      apple: [
-        {
-          url: "/apple-touch-icon",
-          sizes: "180x180",
-          type: "image/png",
-        },
-      ],
-    },
+    // Icons come from the app/icon.png and app/apple-icon.png file conventions.
     manifest: "/manifest.webmanifest",
   }
 }
