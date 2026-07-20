@@ -51,15 +51,6 @@ export function LandingHeader() {
         </nav>
 
         <div className="flex items-center gap-unit-4">
-          <Link
-            href="/prototype"
-            className="hidden font-mono text-[14px] font-medium text-on-surface-variant transition-colors hover:text-primary sm:block"
-          >
-            {t("nav.login")}
-          </Link>
-
-          <div className="hidden h-6 w-px bg-outline-variant/40 sm:block" />
-
           <LanguageSwitcher />
 
           <Button
@@ -101,13 +92,6 @@ export function LandingHeader() {
               </li>
             ))}
             <li className="mt-unit-2 flex flex-col gap-unit-2 border-t border-outline-variant/30 pt-unit-4">
-              <Link
-                href="/prototype"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-unit-4 py-unit-3 font-mono text-[15px] text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary sm:hidden"
-              >
-                {t("nav.login")}
-              </Link>
               <Button
                 asChild
                 className="h-12 rounded-lg bg-secondary font-mono text-[15px] font-medium text-on-secondary hover:bg-secondary/90 sm:hidden"
