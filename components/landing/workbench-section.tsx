@@ -43,7 +43,7 @@ export async function WorkbenchSection() {
   return (
     <section
       id="workbench"
-      className="scroll-mt-24 overflow-hidden bg-surface-container-low py-unit-12 md:py-unit-16"
+      className="scroll-mt-24 overflow-clip bg-surface-container-low py-unit-12 md:py-unit-16"
     >
       <div className="mx-auto max-w-(--breakpoint-2xl) px-margin-mobile md:px-margin-desktop">
 

@@ -11,7 +11,7 @@ export async function HeroSection() {
   const t = await getTranslations("home")
 
   return (
-    <section className="relative mx-auto flex max-w-(--breakpoint-2xl) items-center overflow-hidden px-margin-mobile py-unit-12 md:px-margin-desktop md:py-unit-16 lg:min-h-[85vh]">
+    <section className="relative mx-auto flex max-w-(--breakpoint-2xl) items-center overflow-clip px-margin-mobile py-unit-12 md:px-margin-desktop md:py-unit-16 lg:min-h-[85vh]">
       {/* Ambient bloom — anchors the centred mobile hero, which carries no image */}
       <div
         className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl lg:hidden"

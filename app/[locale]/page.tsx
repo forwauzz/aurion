@@ -11,7 +11,13 @@ import { WorkbenchSection } from "@/components/landing/workbench-section"
 export default function Home() {
   return (
     <>
-      <main className="overflow-x-hidden pt-24 md:pt-32">
+      {/*
+        `overflow-x-clip`, not `overflow-x-hidden`: setting one axis to `hidden`
+        forces the other from `visible` to `auto`, which turned <main> into a
+        nested scroll container and made touch scrolling fight the page scroller.
+        `clip` contains the same overflow without creating a scrollport.
+      */}
+      <main className="overflow-x-clip pt-24 md:pt-32">
 
         {/* Personalized Clinical Intelligence. Ask Peri. */}
         <HeroSection />
