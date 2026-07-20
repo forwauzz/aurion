@@ -1,7 +1,10 @@
 import {
+  ArrowUp,
   BarChart3,
+  Bot,
   History,
   LayoutDashboard,
+  Maximize2,
   Ruler,
   Send,
   Settings,
@@ -26,6 +29,17 @@ export async function WorkbenchSection() {
   const t = await getTranslations("home")
   const suggested = t.raw("workbench.chat.suggested") as string[]
 
+  const crpBars = CRP_SERIES.map((value, index) => (
+    <div
+      key={index}
+      className="flex-1 rounded-t-sm bg-primary"
+      style={{
+        height: `${(value / CRP_MAX) * 100}%`,
+        opacity: 0.35 + (value / CRP_MAX) * 0.65,
+      }}
+    />
+  ))
+
   return (
     <section
       id="workbench"
@@ -33,17 +47,19 @@ export async function WorkbenchSection() {
     >
       <div className="mx-auto max-w-(--breakpoint-2xl) px-margin-mobile md:px-margin-desktop">
 
-        <div className="mb-unit-12 flex flex-col justify-between gap-unit-8 lg:flex-row lg:items-end">
+        {/* Heading */}
+        <div className="mb-unit-6 flex items-center justify-between gap-unit-4 lg:mb-unit-12 lg:items-end">
           <div className="max-w-2xl">
-            <h2 className="mb-unit-6 font-display text-[1.75rem] leading-tight sm:text-[2rem] font-semibold tracking-[-0.01em] text-on-surface lg:text-headline-lg">
+            <h2 className="font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] text-on-surface sm:text-[2rem] lg:mb-unit-6 lg:text-headline-lg">
               {t("workbench.title")}
             </h2>
-            <p className="text-body-md text-on-surface-variant lg:text-body-lg">
-              {t("workbench.subtitle")}
+            <p className="font-mono text-[13px] text-on-surface-variant lg:font-sans lg:text-body-lg">
+              <span className="lg:hidden">{t("workbench.patientView")}</span>
+              <span className="hidden lg:inline">{t("workbench.subtitle")}</span>
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-unit-4">
+          <div className="hidden flex-wrap gap-unit-4 lg:flex">
             <span className="rounded-full border border-outline-variant px-unit-6 py-unit-2 font-mono text-[14px] text-on-surface-variant">
               {t("workbench.statusChip")}
             </span>
@@ -51,14 +67,85 @@ export async function WorkbenchSection() {
               {t("workbench.engineChip")}
             </span>
           </div>
+
+          <span
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-primary text-primary lg:hidden"
+            aria-hidden
+          >
+            <Maximize2 className="h-5 w-5" />
+          </span>
         </div>
 
-        {/* Product mock — presentational, not an interactive console */}
-        <div className="card-shadow flex flex-col overflow-hidden rounded-medical border border-outline-variant/30 bg-surface-container-lowest lg:h-[750px] lg:flex-row">
+        {/* ── Mobile: stacked bento ── */}
+        <div className="space-y-unit-4 lg:hidden">
 
-          {/* Rail */}
+          <div className="relative aspect-square overflow-hidden rounded-2xl bg-black">
+            <Image
+              src="/radiograph-ldfa.jpg"
+              alt={t("workbench.imagingCard.imageAlt")}
+              fill
+              sizes="100vw"
+              className="object-cover opacity-90"
+            />
+            <span className="absolute top-unit-4 left-unit-4 rounded-md bg-black/60 px-unit-3 py-unit-1 font-mono text-[10px] tracking-wider text-white/80 uppercase">
+              {t("workbench.xrayLabel")}
+            </span>
+            <span
+              className="absolute right-unit-4 bottom-unit-4 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary shadow-lg"
+              aria-hidden
+            >
+              <Ruler className="h-5 w-5" />
+            </span>
+          </div>
+
+          <div className="rounded-2xl border border-outline-variant bg-surface-container-lowest p-unit-4">
+            <p className="mb-unit-4 font-mono text-[13px] font-medium text-on-surface">
+              {t("workbench.labCard.title")}
+            </p>
+            <div className="flex h-24 items-end gap-1 px-1">{crpBars}</div>
+            <p className="mt-unit-2 font-mono text-[11px] text-on-surface-variant">
+              {t("workbench.labCard.caption")}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-primary/20 bg-surface-container-high p-unit-4">
+            <div className="mb-unit-4 flex items-center gap-unit-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-on-primary" aria-hidden>
+                <Bot className="h-4 w-4" />
+              </span>
+              <span className="font-mono text-[13px] font-bold text-primary">
+                {t("workbench.chat.title")}
+              </span>
+            </div>
+
+            <div className="space-y-unit-4">
+              <p className="ml-auto max-w-[90%] rounded-2xl rounded-tr-none bg-primary p-unit-3 text-[14px] leading-relaxed text-on-primary">
+                {t("workbench.chat.question")}
+              </p>
+              <p className="max-w-[90%] rounded-2xl rounded-tl-none border border-outline-variant bg-surface-container-lowest p-unit-3 text-[14px] leading-relaxed text-on-surface shadow-sm">
+                {t("workbench.chat.answer")}
+              </p>
+            </div>
+
+            <div className="relative mt-unit-4">
+              <span className="block w-full rounded-full border border-outline-variant bg-surface-container-lowest py-unit-3 pr-12 pl-unit-4 text-[14px] text-outline">
+                {t("workbench.chat.placeholder")}
+              </span>
+              <span
+                className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-on-primary"
+                aria-hidden
+              >
+                <ArrowUp className="h-4 w-4" />
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* ── Desktop: full console ── */}
+        <div className="card-shadow hidden overflow-hidden rounded-medical border border-outline-variant/30 bg-surface-container-lowest lg:flex lg:h-[750px]">
+
           <div
-            className="hidden w-24 shrink-0 flex-col items-center gap-unit-12 border-r border-outline-variant/20 bg-surface-container-low py-unit-12 lg:flex"
+            className="flex w-24 shrink-0 flex-col items-center gap-unit-12 border-r border-outline-variant/20 bg-surface-container-low py-unit-12"
             aria-hidden
           >
             {SIDEBAR_ITEMS.map((item, index) => {
@@ -81,10 +168,9 @@ export async function WorkbenchSection() {
             </div>
           </div>
 
-          {/* Patient workspace */}
-          <div className="flex-1 overflow-y-auto bg-surface-bright p-unit-4 md:p-unit-12">
+          <div className="flex-1 overflow-y-auto bg-surface-bright p-unit-12">
             <div className="mb-unit-8 flex flex-wrap items-center justify-between gap-unit-4">
-              <h3 className="font-display text-[1.375rem] font-semibold text-on-surface lg:text-headline-md">
+              <h3 className="font-display text-headline-md font-semibold text-on-surface">
                 {t("workbench.patientView")}
               </h3>
               <span className="rounded-full bg-error/10 px-unit-4 py-unit-2 font-mono text-[13px] tracking-wider text-error uppercase">
@@ -92,54 +178,38 @@ export async function WorkbenchSection() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-unit-6 md:grid-cols-2">
-
-              {/* Lab trends */}
-              <article className="rounded-xl border border-outline-variant/20 border-l-4 border-l-primary bg-surface-container-lowest p-unit-4 shadow-sm md:p-unit-6">
+            <div className="grid grid-cols-2 gap-unit-6">
+              <article className="rounded-xl border border-outline-variant/20 border-l-4 border-l-primary bg-surface-container-lowest p-unit-6 shadow-sm">
                 <div className="mb-unit-6 flex items-center justify-between gap-unit-2">
                   <h4 className="font-mono text-[13px] font-bold tracking-widest uppercase">
                     {t("workbench.labCard.title")}
                   </h4>
                   <BarChart3 className="h-5 w-5 text-primary" aria-hidden />
                 </div>
-
                 <div className="flex h-40 w-full items-end gap-unit-2 rounded-lg bg-primary/5 p-unit-4">
-                  {CRP_SERIES.map((value, index) => (
-                    <div
-                      key={index}
-                      className="flex-1 rounded-t-sm bg-primary"
-                      style={{
-                        height: `${(value / CRP_MAX) * 100}%`,
-                        opacity: 0.35 + (value / CRP_MAX) * 0.65,
-                      }}
-                    />
-                  ))}
+                  {crpBars}
                 </div>
-
                 <p className="mt-unit-4 font-mono text-[13px] text-on-surface-variant">
                   {t("workbench.labCard.caption")}
                 </p>
               </article>
 
-              {/* Radiographic analysis */}
-              <article className="rounded-xl border border-outline-variant/20 border-l-4 border-l-secondary bg-surface-container-lowest p-unit-4 shadow-sm md:p-unit-6">
+              <article className="rounded-xl border border-outline-variant/20 border-l-4 border-l-secondary bg-surface-container-lowest p-unit-6 shadow-sm">
                 <div className="mb-unit-6 flex items-center justify-between gap-unit-2">
                   <h4 className="font-mono text-[13px] font-bold tracking-widest uppercase">
                     {t("workbench.imagingCard.title")}
                   </h4>
                   <Ruler className="h-5 w-5 text-secondary" aria-hidden />
                 </div>
-
                 <div className="relative h-40 overflow-hidden rounded-lg bg-[#080a12]">
                   <Image
                     src="/radiograph-ldfa.jpg"
                     alt={t("workbench.imagingCard.imageAlt")}
                     fill
-                    sizes="(max-width: 768px) 90vw, 30vw"
+                    sizes="30vw"
                     className="object-cover object-top"
                   />
                 </div>
-
                 <div className="mt-unit-4 flex flex-wrap items-center justify-between gap-unit-2">
                   <p className="font-mono text-[13px] text-on-surface-variant">
                     {t("workbench.imagingCard.caption")}
@@ -152,8 +222,7 @@ export async function WorkbenchSection() {
             </div>
           </div>
 
-          {/* Ask Peri panel */}
-          <div className="flex w-full flex-col border-t border-outline-variant/20 lg:w-96 lg:border-t-0 lg:border-l">
+          <div className="flex w-96 shrink-0 flex-col border-l border-outline-variant/20">
             <div className="flex items-center justify-between gap-unit-4 border-b border-outline-variant/20 bg-surface-container p-unit-6">
               <span className="flex items-center gap-unit-2 font-display text-[1.25rem] font-bold text-secondary">
                 <Sparkles className="ai-pulse h-6 w-6" aria-hidden />
@@ -162,7 +231,7 @@ export async function WorkbenchSection() {
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" aria-hidden />
             </div>
 
-            <div className="flex-1 space-y-unit-4 overflow-y-auto bg-surface-container-low p-unit-4 md:space-y-unit-6 md:p-unit-6">
+            <div className="flex-1 space-y-unit-6 overflow-y-auto bg-surface-container-low p-unit-6">
               <div className="rounded-lg border border-outline-variant/20 bg-surface-container-lowest p-unit-4">
                 <p className="text-[15px] leading-relaxed text-on-surface-variant italic">
                   {t("workbench.chat.question")}

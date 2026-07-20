@@ -7,7 +7,9 @@ export async function PhilosophySection() {
   const t = await getTranslations("home")
 
   return (
-    <section className="bg-surface px-margin-mobile py-unit-12 md:px-margin-desktop md:py-unit-16">
+    // Hidden on mobile: the footer's outlined CTA carries this message there,
+    // matching the mobile design and avoiding a duplicate call to action.
+    <section className="hidden bg-surface px-margin-mobile py-unit-12 md:px-margin-desktop md:py-unit-16 lg:block">
       <div className="mx-auto max-w-5xl space-y-unit-8 rounded-[2rem] border border-primary/10 bg-linear-to-b from-primary/5 to-transparent p-unit-8 text-center md:p-unit-16">
         <h2 className="font-display text-[1.75rem] leading-tight sm:text-[2rem] font-semibold tracking-[-0.01em] text-on-surface lg:text-headline-lg">
           {t("philosophy.title")}
