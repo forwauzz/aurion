@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Aurion",
-    short_name: "Aurion",
-    description: "Clinical AI documentation platform",
+    name: "PeriTwin",
+    short_name: "PeriTwin",
+    description: "Personalized clinical intelligence across the continuum of care",
     start_url: "/",
     display: "standalone",
-    background_color: "#0B1F3A",
-    theme_color: "#0B1F3A",
+    background_color: "#fbf8ff",
+    theme_color: "#264dd9",
     icons: [
       {
         src: "/icon-192x192",
