@@ -30,9 +30,9 @@ export function AnimateIn({
   className = "",
   delay = 0,
   direction = "up",
-  threshold = 0.1,
+  threshold = 0.08,
   distance = 28,
-  duration = 750,
+  duration = 600,
   style,
 }: AnimateInProps) {
   const ref = useRef<HTMLDivElement>(null)
@@ -48,17 +48,22 @@ export function AnimateIn({
       return
     }
 
+    const reveal = () => {
+      el.style.opacity = "1"
+      el.style.transform = "none"
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setTimeout(() => {
-            el.style.opacity = "1"
-            el.style.transform = "none"
-          }, delay)
+          setTimeout(reveal, delay)
           observer.disconnect()
         }
       },
-      { threshold, rootMargin: "0px 0px -40px 0px" }
+      // Positive bottom margin triggers the reveal as the section approaches
+      // from below — so it's already visible by the time it scrolls into view,
+      // never blank on arrival.
+      { threshold, rootMargin: "0px 0px 15% 0px" }
     )
 
     observer.observe(el)

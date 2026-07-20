@@ -1,16 +1,25 @@
 import { Analytics } from "@vercel/analytics/next"
-import { Inter, Playfair_Display } from "next/font/google"
+import { Hanken_Grotesk, Inter, JetBrains_Mono } from "next/font/google"
 
 import "./globals.css"
 
+/** Body — clinical notes and patient data. Chosen for legibility at length. */
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
 })
 
-const playfair = Playfair_Display({
+/** Headlines — sharp, contemporary, anchors the page visually. */
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-hanken",
+})
+
+/** Data labels only — timestamps, metadata, sensor readings. Never prose. */
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-jetbrains-mono",
 })
 
 /**
@@ -26,7 +35,7 @@ export default function RootLayout({
 
   return (
     <html
-      className={`${inter.variable} ${playfair.variable}`}
+      className={`${inter.variable} ${hanken.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">

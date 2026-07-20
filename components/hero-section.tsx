@@ -1,6 +1,5 @@
 import Image from "next/image"
 import { getTranslations } from "next-intl/server"
-import { Eye, Monitor, FileText } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
@@ -110,56 +109,6 @@ export async function HeroSection() {
             className="absolute inset-0"
             style={{ background: "linear-gradient(to bottom, transparent 30%, #F5F4F0 95%)" }}
           />
-        </div>
-      </div>
-
-      {/* ── Three-card strip ── */}
-      <div className="border-t border-border/40 bg-card">
-        <div className="mx-auto grid max-w-[1100px] grid-cols-1 divide-y divide-border/40 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-
-          <div className="px-6 py-7 sm:px-7">
-            <div className="mb-4 flex items-center gap-3">
-              <Eye className="h-4 w-4 shrink-0 text-accent" />
-              <span className="text-[10px] tracking-[0.2em] text-muted-foreground/55 uppercase">
-                {t("hero.cards.observeLabel")}
-              </span>
-            </div>
-            <div className="space-y-2 text-[14px] leading-relaxed text-foreground/75 md:text-[15px]">
-              <p>{t("hero.cards.observe1")}</p>
-              <p>{t("hero.cards.observe2")}</p>
-              <p>{t("hero.cards.observe3")}</p>
-            </div>
-          </div>
-
-          <div className="px-6 py-7 sm:px-7">
-            <div className="mb-4 flex items-center gap-3">
-              <Monitor className="h-4 w-4 shrink-0 text-accent" />
-              <span className="text-[10px] tracking-[0.2em] text-muted-foreground/55 uppercase">
-                {t("hero.cards.screenLabel")}
-              </span>
-            </div>
-            <div className="space-y-2 text-[14px] leading-relaxed text-foreground/75 md:text-[15px]">
-              <p>{t("hero.cards.screen1")}</p>
-              <p>{t("hero.cards.screen2")}</p>
-              <p>{t("hero.cards.screen3")}</p>
-            </div>
-          </div>
-
-          <div className="border-l-2 border-accent/35 bg-[#0B1F3A]/[0.03] px-6 py-7 sm:border-l-2 sm:px-7">
-            <div className="mb-4 flex items-center gap-3">
-              <FileText className="h-4 w-4 shrink-0 text-accent" />
-              <span className="text-[10px] tracking-[0.2em] text-accent/70 uppercase">
-                {t("hero.cards.noteLabel")}
-              </span>
-            </div>
-            <div className="space-y-2 text-[14px] md:text-[15px]">
-              <p className="font-medium text-foreground/90">{t("hero.cards.examTitle")}</p>
-              <p className="text-[13px] text-muted-foreground md:text-sm">{t("hero.cards.examSample")}</p>
-              <p className="mt-2 font-medium text-foreground/90">{t("hero.cards.imagingTitle")}</p>
-              <p className="text-[13px] text-muted-foreground md:text-sm">{t("hero.cards.imagingSample")}</p>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>

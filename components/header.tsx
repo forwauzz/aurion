@@ -32,15 +32,6 @@ export async function Header() {
         {/* Nav */}
         <nav className="flex items-center gap-1 sm:gap-2 md:gap-5">
 
-          {/* Product — with "+" hint like Legora */}
-          <Link
-            href="/product"
-            className="hidden items-center gap-0.5 text-[13px] tracking-wide text-foreground/50 transition-colors hover:text-foreground md:flex"
-          >
-            {t("nav.product")}
-            <span className="ml-0.5 text-[10px] text-foreground/30">+</span>
-          </Link>
-
           {/* Solutions — with "+" hint */}
           <Link
             href="/solutions"

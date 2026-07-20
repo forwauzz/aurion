@@ -50,7 +50,7 @@ export async function PresenceSection() {
             asChild
             size="lg"
             variant="outline"
-            className="rounded-none border-[#F5F4F0]/30 px-8 text-[13px] tracking-wide text-[#F5F4F0] hover:bg-[#F5F4F0]/10 hover:border-[#F5F4F0]/50 transition-all"
+            className="rounded-none !border-[#F5F4F0]/45 !bg-transparent px-8 text-[13px] tracking-wide !text-[#F5F4F0] transition-all hover:!border-[#F5F4F0] hover:!bg-[#F5F4F0] hover:!text-[#0B1F3A]"
           >
             <Link href="/pricing">{t("presence.comparePlans")}</Link>
           </Button>

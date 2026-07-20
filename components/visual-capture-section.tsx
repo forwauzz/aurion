@@ -26,8 +26,8 @@ const PILLAR_IMAGES = [
     objectPosition: "center center",
   },
   {
-    src: "/imaging-review-2.jpeg",
-    alt: "Physician reviewing radiology and diagnostics — Aurion note built from screen capture",
+    src: "/doctor-patient.jpg",
+    alt: "Physician reviewing ECG, vitals, and lab results on screen — Aurion captures diagnostics in context",
     chip: "Labs & diagnostics · Captured",
     objectPosition: "center center",
   },

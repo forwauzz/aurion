@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 import { Footer } from "@/components/footer"
 import { SITE } from "@/lib/site"
-import { ComparisonSection } from "@/components/comparison-section"
 
 /* ─────────────────────────────────────────────────────────────────────────── */
 /* Solutions page — specialty-specific positioning grounded in PRD            */
@@ -170,9 +169,6 @@ export default async function SolutionsPage() {
           </div>
         </div>
       </section>
-
-      {/* ── Comparison — Aurion vs audio-only tools ── */}
-      <ComparisonSection />
 
       {/* ── Specialty sections ── */}
       {SPECIALTIES.map(({ id, eyebrow, headline, body, bullets, img, imgAlt }, idx) => (

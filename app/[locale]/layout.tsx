@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 import { NextIntlClientProvider } from "next-intl"
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
 
-import { Header } from "@/components/header"
+import { LandingHeader } from "@/components/landing/landing-header"
 import { LocaleHtmlAttributes } from "@/components/locale-html-attributes"
 import { routing } from "@/i18n/routing"
 import { SITE } from "@/lib/site"
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: t("description"),
     publisher: SITE.companyLegalName,
     openGraph: {
-      siteName: "Aurion",
+      siteName: SITE.productName,
     },
     generator: "v0.app",
     icons: {
@@ -71,7 +71,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <NextIntlClientProvider messages={messages} locale={locale}>
       <LocaleHtmlAttributes />
-      <Header />
+      <LandingHeader />
       {children}
     </NextIntlClientProvider>
   )

@@ -32,9 +32,6 @@ export async function Footer() {
           <div>
             <p className="mb-3 text-[10px] tracking-[0.2em] text-foreground/35 uppercase">Product</p>
             <div className="flex flex-col gap-2.5 text-[13px] text-muted-foreground">
-              <Link href="/product" className="transition-colors hover:text-foreground">
-                {t("footer.product")}
-              </Link>
               <Link href="/pricing" className="transition-colors hover:text-foreground">
                 {t("footer.pricing")}
               </Link>

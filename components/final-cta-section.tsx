@@ -57,7 +57,7 @@ export async function FinalCtaSection() {
             asChild
             size="lg"
             variant="outline"
-            className="min-w-[200px] rounded-none border-[#F5F4F0]/30 px-8 text-[13px] tracking-wide text-[#F5F4F0] hover:bg-[#F5F4F0]/10 hover:border-[#F5F4F0]/50 transition-all"
+            className="min-w-[200px] rounded-none !border-[#F5F4F0]/45 !bg-transparent px-8 text-[13px] tracking-wide !text-[#F5F4F0] transition-all hover:!border-[#F5F4F0] hover:!bg-[#F5F4F0] hover:!text-[#0B1F3A]"
           >
             <Link href="/waitlist">{t("finalCta.bookDemo")}</Link>
           </Button>

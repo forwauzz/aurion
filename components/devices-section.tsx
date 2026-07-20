@@ -66,21 +66,21 @@ export async function DevicesSection() {
             </div>
           </div>
 
-          {/* Photo 3 — Doctor + patient */}
+          {/* Photo 3 — Screen-side review */}
           <div className="group">
             <div className="relative overflow-hidden bg-foreground/5" style={{ aspectRatio: "4/5" }}>
               <Image
-                src="/doctor-patient.jpg"
-                alt="Clinician consulting with patient while wearing Aurion body camera"
+                src="/imaging-review-2.jpeg"
+                alt="Clinician reviewing imaging and labs on screen while wearing Aurion capture device"
                 fill
-                className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                 sizes="(max-width: 640px) 100vw, (max-width: 1100px) 33vw, 367px"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/72 via-transparent to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
-                <p className="text-[9px] tracking-[0.25em] text-accent uppercase">Alternative</p>
-                <p className="mt-1 font-serif text-base leading-snug text-[#F5F4F0] sm:text-[17px]">Body Camera</p>
-                <p className="mt-1 text-[11px] text-[#F5F4F0]/60">Wearable · Full encounter capture</p>
+                <p className="text-[9px] tracking-[0.25em] text-accent uppercase">Point of care</p>
+                <p className="mt-1 font-serif text-base leading-snug text-[#F5F4F0] sm:text-[17px]">Screen-side review</p>
+                <p className="mt-1 text-[11px] text-[#F5F4F0]/60">Imaging &amp; labs · Captured on screen</p>
               </div>
             </div>
           </div>
