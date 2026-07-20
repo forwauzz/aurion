@@ -8,9 +8,8 @@ import {
   Sparkles,
   Users,
 } from "lucide-react"
+import Image from "next/image"
 import { getTranslations } from "next-intl/server"
-
-import { RadiographFigure } from "@/components/landing/radiograph-figure"
 
 /** CRP trend, in mg/L — drives the bar heights in the lab card. */
 const CRP_SERIES = [12, 38, 74, 52, 31]
@@ -131,11 +130,24 @@ export async function WorkbenchSection() {
                   <Ruler className="h-5 w-5 text-secondary" aria-hidden />
                 </div>
 
-                <RadiographFigure measurement={t("workbench.imagingCard.measurement")} />
+                <div className="relative h-40 overflow-hidden rounded-lg bg-[#080a12]">
+                  <Image
+                    src="/radiograph-ldfa.jpg"
+                    alt={t("workbench.imagingCard.imageAlt")}
+                    fill
+                    sizes="(max-width: 768px) 90vw, 30vw"
+                    className="object-cover object-top"
+                  />
+                </div>
 
-                <p className="mt-unit-4 font-mono text-[13px] text-on-surface-variant">
-                  {t("workbench.imagingCard.caption")}
-                </p>
+                <div className="mt-unit-4 flex flex-wrap items-center justify-between gap-unit-2">
+                  <p className="font-mono text-[13px] text-on-surface-variant">
+                    {t("workbench.imagingCard.caption")}
+                  </p>
+                  <span className="rounded-full bg-secondary/10 px-unit-3 py-unit-1 font-mono text-[13px] font-bold text-secondary">
+                    {t("workbench.imagingCard.measurement")}
+                  </span>
+                </div>
               </article>
             </div>
           </div>

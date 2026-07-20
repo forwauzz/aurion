@@ -36,7 +36,7 @@ export async function WearableSection() {
               <div className="grid grid-cols-2 gap-unit-4 rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-unit-4">
                 <div className="relative aspect-4/3 overflow-hidden rounded-xl border border-outline-variant/20">
                   <Image
-                    src="/doctor-patient.jpg"
+                    src="/wearable-or-surgeon.jpg"
                     alt={t("wearable.imageAltPrimary")}
                     fill
                     sizes="(max-width: 1024px) 45vw, 22vw"
@@ -45,7 +45,7 @@ export async function WearableSection() {
                 </div>
                 <div className="relative aspect-4/3 overflow-hidden rounded-xl border border-outline-variant/20">
                   <Image
-                    src="/imaging-review-1.jpeg"
+                    src="/wearable-clinic-surgeon.jpg"
                     alt={t("wearable.imageAltSecondary")}
                     fill
                     sizes="(max-width: 1024px) 45vw, 22vw"

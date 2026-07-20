@@ -11,7 +11,7 @@
       "name": "Ask Peri",
       "quote": "Dr. Miller, based on your previous OR preferences…"
     },
-    "imageAlt": "PeriTwin digital twin visualization in a modern operating suite"
+    "imageAlt": "PeriTwin digital twin technology — a holographic patient model displayed in a clinical research lab"
   },
 
   "continuum": {
@@ -50,8 +50,8 @@
     "streamLabel": "Live multimodal stream",
     "streamStatus": "Connected",
     "streamCaption": "Capturing clinical intent and surgical technique via multimodal wearables.",
-    "imageAltPrimary": "Orthopedic surgeon wearing PeriTwin smart glasses during an examination",
-    "imageAltSecondary": "Clinician reviewing imaging captured through PeriTwin wearables"
+    "imageAltPrimary": "Surgeon in an operating room wearing PeriTwin smart glasses and a chest-mounted capture device",
+    "imageAltSecondary": "Plastic surgeon in clinic wearing PeriTwin smart glasses and a coat-mounted capture device"
   },
 
   "intelligence": {
@@ -81,9 +81,9 @@
     },
     "imagingCard": {
       "title": "Radiographic Analysis",
-      "measurement": "LDFA: 88°",
-      "caption": "Lateral distal femoral angle measurement",
-      "imageAlt": "Knee radiograph with automated angle measurement overlay"
+      "measurement": "Femoral angle: 85.4°",
+      "caption": "AP knee — automated angle measurement",
+      "imageAlt": "Anteroposterior knee radiograph in the surgical planner, annotated with femoral angle and condyle measurements"
     },
     "chat": {
       "title": "Ask Peri",

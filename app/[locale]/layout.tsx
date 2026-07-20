@@ -27,6 +27,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     publisher: SITE.companyLegalName,
     openGraph: {
       siteName: SITE.productName,
+      title: t("title"),
+      description: t("description"),
+      locale,
+      images: [
+        {
+          url: "/peritwin-logo.png",
+          width: 1491,
+          height: 1055,
+          alt: `${SITE.productName} — ${SITE.companyLegalName}`,
+        },
+      ],
     },
     generator: "v0.app",
     icons: {

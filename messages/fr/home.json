@@ -11,7 +11,7 @@
       "name": "Ask Peri",
       "quote": "Dre Miller, d'après vos préférences opératoires antérieures…"
     },
-    "imageAlt": "Visualisation du jumeau numérique PeriTwin dans un bloc opératoire moderne"
+    "imageAlt": "Technologie de jumeau numérique PeriTwin — modèle holographique d'un patient dans un laboratoire de recherche clinique"
   },
 
   "continuum": {
@@ -50,8 +50,8 @@
     "streamLabel": "Flux multimodal en direct",
     "streamStatus": "Connecté",
     "streamCaption": "Captation de l'intention clinique et de la technique chirurgicale par dispositifs multimodaux.",
-    "imageAltPrimary": "Chirurgien orthopédiste portant les lunettes intelligentes PeriTwin pendant un examen",
-    "imageAltSecondary": "Clinicien examinant l'imagerie captée par les dispositifs PeriTwin"
+    "imageAltPrimary": "Chirurgien au bloc opératoire portant les lunettes intelligentes PeriTwin et un dispositif de captation thoracique",
+    "imageAltSecondary": "Chirurgienne plasticienne en clinique portant les lunettes intelligentes PeriTwin et un dispositif de captation sur sa blouse"
   },
 
   "intelligence": {
@@ -81,9 +81,9 @@
     },
     "imagingCard": {
       "title": "Analyse radiographique",
-      "measurement": "AFDL : 88°",
-      "caption": "Mesure de l'angle fémoral distal latéral",
-      "imageAlt": "Radiographie du genou avec superposition de mesure d'angle automatisée"
+      "measurement": "Angle fémoral : 85,4°",
+      "caption": "Genou de face — mesure d'angle automatisée",
+      "imageAlt": "Radiographie du genou de face dans le planificateur chirurgical, annotée de l'angle fémoral et des mesures condyliennes"
     },
     "chat": {
       "title": "Ask Peri",

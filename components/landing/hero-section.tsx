@@ -57,17 +57,21 @@ export async function HeroSection() {
 
           <div className="card-shadow relative overflow-hidden rounded-medical border border-outline-variant/30 bg-surface-container-lowest">
             <Image
-              src="/clinician-glasses.jpg"
+              src="/hero-digital-twin.jpg"
               alt={t("hero.imageAlt")}
-              width={1024}
-              height={939}
+              width={1376}
+              height={768}
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="aspect-4/3 w-full object-cover object-top"
+              className="aspect-16/9 w-full object-cover"
             />
 
-            {/* Ask Peri callout — the assistant speaking mid-encounter */}
-            <div className="glass-panel absolute right-unit-6 bottom-unit-6 left-unit-6 flex items-center gap-unit-4 rounded-xl p-unit-4">
+            {/*
+              Ask Peri callout — the assistant speaking mid-encounter.
+              Overlays the image from sm up; below that it sits under the image,
+              where it would otherwise cover nearly half the 16:9 frame.
+            */}
+            <div className="glass-panel flex items-center gap-unit-4 rounded-xl p-unit-4 sm:absolute sm:right-unit-6 sm:bottom-unit-6 sm:left-unit-6">
               <div className="ai-pulse flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary">
                 <BrainCircuit className="h-6 w-6" aria-hidden />
               </div>
