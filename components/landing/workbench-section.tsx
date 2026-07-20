@@ -29,13 +29,13 @@ export async function WorkbenchSection() {
   return (
     <section
       id="workbench"
-      className="scroll-mt-24 overflow-hidden bg-surface-container-low py-unit-16"
+      className="scroll-mt-24 overflow-hidden bg-surface-container-low py-unit-12 md:py-unit-16"
     >
       <div className="mx-auto max-w-(--breakpoint-2xl) px-margin-mobile md:px-margin-desktop">
 
         <div className="mb-unit-12 flex flex-col justify-between gap-unit-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <h2 className="mb-unit-6 font-display text-[2rem] leading-tight font-semibold tracking-[-0.01em] text-on-surface lg:text-headline-lg">
+            <h2 className="mb-unit-6 font-display text-[1.75rem] leading-tight sm:text-[2rem] font-semibold tracking-[-0.01em] text-on-surface lg:text-headline-lg">
               {t("workbench.title")}
             </h2>
             <p className="text-body-md text-on-surface-variant lg:text-body-lg">
@@ -82,7 +82,7 @@ export async function WorkbenchSection() {
           </div>
 
           {/* Patient workspace */}
-          <div className="flex-1 overflow-y-auto bg-surface-bright p-unit-6 md:p-unit-12">
+          <div className="flex-1 overflow-y-auto bg-surface-bright p-unit-4 md:p-unit-12">
             <div className="mb-unit-8 flex flex-wrap items-center justify-between gap-unit-4">
               <h3 className="font-display text-[1.375rem] font-semibold text-on-surface lg:text-headline-md">
                 {t("workbench.patientView")}
@@ -95,7 +95,7 @@ export async function WorkbenchSection() {
             <div className="grid grid-cols-1 gap-unit-6 md:grid-cols-2">
 
               {/* Lab trends */}
-              <article className="rounded-xl border border-outline-variant/20 border-l-4 border-l-primary bg-surface-container-lowest p-unit-6 shadow-sm">
+              <article className="rounded-xl border border-outline-variant/20 border-l-4 border-l-primary bg-surface-container-lowest p-unit-4 shadow-sm md:p-unit-6">
                 <div className="mb-unit-6 flex items-center justify-between gap-unit-2">
                   <h4 className="font-mono text-[13px] font-bold tracking-widest uppercase">
                     {t("workbench.labCard.title")}
@@ -122,7 +122,7 @@ export async function WorkbenchSection() {
               </article>
 
               {/* Radiographic analysis */}
-              <article className="rounded-xl border border-outline-variant/20 border-l-4 border-l-secondary bg-surface-container-lowest p-unit-6 shadow-sm">
+              <article className="rounded-xl border border-outline-variant/20 border-l-4 border-l-secondary bg-surface-container-lowest p-unit-4 shadow-sm md:p-unit-6">
                 <div className="mb-unit-6 flex items-center justify-between gap-unit-2">
                   <h4 className="font-mono text-[13px] font-bold tracking-widest uppercase">
                     {t("workbench.imagingCard.title")}
@@ -162,7 +162,7 @@ export async function WorkbenchSection() {
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" aria-hidden />
             </div>
 
-            <div className="flex-1 space-y-unit-6 overflow-y-auto bg-surface-container-low p-unit-6">
+            <div className="flex-1 space-y-unit-4 overflow-y-auto bg-surface-container-low p-unit-4 md:space-y-unit-6 md:p-unit-6">
               <div className="rounded-lg border border-outline-variant/20 bg-surface-container-lowest p-unit-4">
                 <p className="text-[15px] leading-relaxed text-on-surface-variant italic">
                   {t("workbench.chat.question")}

@@ -28,7 +28,7 @@ export function LandingHeader() {
         {/* Wordmark */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-unit-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="flex min-h-11 shrink-0 items-center gap-unit-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           aria-label={`${t("brand")} — ${t("nav.home")}`}
         >
           <PeriMark className="h-9 w-9" />
@@ -64,7 +64,7 @@ export function LandingHeader() {
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:text-primary lg:hidden"
+            className="-mr-unit-2 flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant transition-colors hover:text-primary lg:hidden"
             aria-expanded={menuOpen}
             aria-controls="landing-mobile-nav"
             aria-label={menuOpen ? t("nav.closeMenu") : t("nav.openMenu")}

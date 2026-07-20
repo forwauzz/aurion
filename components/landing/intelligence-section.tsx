@@ -17,9 +17,9 @@ export async function IntelligenceSection() {
   const cards = t.raw("intelligence.cards") as Card[]
 
   return (
-    <section className="bg-surface py-unit-16">
+    <section className="bg-surface py-unit-12 md:py-unit-16">
       <div className="mx-auto max-w-(--breakpoint-2xl) px-margin-mobile md:px-margin-desktop">
-        <h2 className="mb-unit-12 text-center font-display text-[2rem] leading-tight font-semibold tracking-[-0.01em] text-on-surface lg:text-headline-lg">
+        <h2 className="mb-unit-12 text-center font-display text-[1.75rem] leading-tight sm:text-[2rem] font-semibold tracking-[-0.01em] text-on-surface lg:text-headline-lg">
           {t("intelligence.title")}
         </h2>
 

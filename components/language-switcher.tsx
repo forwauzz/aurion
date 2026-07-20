@@ -18,7 +18,7 @@ export function LanguageSwitcher() {
 
   return (
     <div
-      className="flex items-center gap-1 rounded-md border border-border/50 bg-card/80 px-1 py-0.5"
+      className="flex items-center gap-1 rounded-lg border border-outline-variant/50 bg-surface-container-lowest/80 p-1"
       role="navigation"
       aria-label="Language"
     >
@@ -27,11 +27,13 @@ export function LanguageSwitcher() {
           key={locale}
           href={pathname}
           locale={locale}
+          // min-h/w 44px keeps the tap target at the WCAG target size on touch,
+          // where these were previously only ~32x26.
           className={cn(
-            "rounded px-2 py-1 text-[12px] font-medium tracking-wide transition-colors",
+            "flex min-h-11 min-w-11 items-center justify-center rounded-md px-unit-2 font-mono text-[13px] font-medium transition-colors lg:min-h-9 lg:min-w-9",
             active === locale
-              ? "bg-[#0B1F3A] text-[#F7F9FB]"
-              : "text-muted-foreground hover:text-foreground",
+              ? "bg-primary text-on-primary"
+              : "text-on-surface-variant hover:text-primary",
           )}
         >
           {labels[locale] ?? locale.toUpperCase()}

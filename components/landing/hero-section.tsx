@@ -10,7 +10,7 @@ export async function HeroSection() {
   const t = await getTranslations("home")
 
   return (
-    <section className="relative mx-auto flex max-w-(--breakpoint-2xl) items-center px-margin-mobile py-unit-16 md:px-margin-desktop lg:min-h-[85vh]">
+    <section className="relative mx-auto flex max-w-(--breakpoint-2xl) items-center px-margin-mobile py-unit-12 md:px-margin-desktop md:py-unit-16 lg:min-h-[85vh]">
       <div className="relative z-10 grid items-center gap-unit-12 lg:grid-cols-2 lg:gap-unit-16">
 
         {/* Copy */}
@@ -20,7 +20,7 @@ export async function HeroSection() {
             {t("hero.badge")}
           </div>
 
-          <h1 className="font-display text-[2.5rem] leading-[1.1] font-bold tracking-[-0.02em] text-balance text-on-surface sm:text-[3rem] lg:text-display-lg">
+          <h1 className="font-display text-[2.125rem] leading-[1.1] font-bold tracking-[-0.02em] text-balance text-on-surface sm:text-[3rem] lg:text-display-lg">
             {t("hero.titleLead")}{" "}
             <span className="text-primary">{t("hero.titleAccent")}</span>
           </h1>

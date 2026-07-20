@@ -5,15 +5,15 @@ export async function WearableSection() {
   const t = await getTranslations("home")
 
   return (
-    <section id="platform" className="scroll-mt-24 bg-surface py-unit-16">
+    <section id="platform" className="scroll-mt-24 bg-surface py-unit-12 md:py-unit-16">
       <div className="mx-auto max-w-(--breakpoint-2xl) px-margin-mobile md:px-margin-desktop">
         <div className="card-shadow flex flex-col items-center gap-unit-12 rounded-[2rem] border border-outline-variant/20 bg-surface-container-lowest p-unit-8 md:p-unit-16 lg:flex-row lg:gap-unit-16">
 
           <div className="flex-1 space-y-unit-6">
-            <h2 className="font-display text-[2.25rem] leading-tight font-bold tracking-[-0.02em] text-on-surface lg:text-display-lg">
+            <h2 className="font-display text-[1.875rem] leading-tight sm:text-[2.25rem] font-bold tracking-[-0.02em] text-on-surface lg:text-display-lg">
               {t("wearable.title")}
             </h2>
-            <p className="text-[1.25rem] leading-relaxed text-on-surface-variant lg:text-headline-md lg:leading-relaxed">
+            <p className="text-[1.125rem] leading-relaxed sm:text-[1.25rem] text-on-surface-variant lg:text-headline-md lg:leading-relaxed">
               {t("wearable.bodyLead")}{" "}
               <span className="font-bold text-secondary">{t("wearable.bodyAccent")}</span>{" "}
               {t("wearable.bodyRest")}
