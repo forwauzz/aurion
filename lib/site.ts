@@ -1,5 +1,15 @@
+/**
+ * Absolute origin used to resolve metadata URLs (openGraph images, canonicals).
+ * Netlify injects `URL` at build time; set NEXT_PUBLIC_SITE_URL to override.
+ */
+const baseUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  process.env.URL ??
+  "http://localhost:3000"
+
 /** Public marketing URLs — no secrets */
 export const SITE = {
+  baseUrl,
   /** Legal entity for copyright, bylines, and metadata */
   companyLegalName: "Aurion Intelligence Inc.",
   /** Platform / digital twin. The assistant inside it is "Peri" ("Ask Peri"). */

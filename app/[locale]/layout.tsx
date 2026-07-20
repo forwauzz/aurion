@@ -22,6 +22,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "metadata" })
 
   return {
+    // Without this, the relative openGraph image resolves against localhost.
+    // Netlify sets URL at build time; NEXT_PUBLIC_SITE_URL overrides it.
+    metadataBase: new URL(SITE.baseUrl),
     title: t("title"),
     description: t("description"),
     publisher: SITE.companyLegalName,
