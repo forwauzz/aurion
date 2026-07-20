@@ -16,7 +16,7 @@ export async function LandingFooter() {
   const t = await getTranslations("common")
 
   return (
-    <footer className="w-full border-t border-outline-variant/20 bg-surface-container-low py-unit-16">
+    <footer className="w-full border-t border-outline-variant/20 bg-surface-container-low py-unit-12 md:py-unit-16">
       <div className="mx-auto grid max-w-(--breakpoint-2xl) grid-cols-1 gap-unit-12 px-margin-mobile md:grid-cols-2 md:px-margin-desktop lg:grid-cols-4 lg:gap-gutter">
 
         <div className="space-y-unit-4">
@@ -35,10 +35,10 @@ export async function LandingFooter() {
           <h2 className="font-mono text-[13px] font-bold tracking-widest text-on-surface uppercase">
             {t("footer.platform.title")}
           </h2>
-          <ul className="space-y-unit-2 text-[15px] text-on-surface-variant">
+          <ul className="text-[15px] text-on-surface-variant space-y-unit-1 lg:space-y-unit-2">
             {PLATFORM_LINKS.map((link) => (
               <li key={link.key}>
-                <a className="transition-colors hover:text-secondary" href={link.href}>
+                <a className="inline-flex min-h-11 items-center transition-colors hover:text-secondary lg:min-h-0" href={link.href}>
                   {t(`footer.platform.${link.key}`)}
                 </a>
               </li>
@@ -50,17 +50,17 @@ export async function LandingFooter() {
           <h2 className="font-mono text-[13px] font-bold tracking-widest text-on-surface uppercase">
             {t("footer.resources.title")}
           </h2>
-          <ul className="space-y-unit-2 text-[15px] text-on-surface-variant">
+          <ul className="text-[15px] text-on-surface-variant space-y-unit-1 lg:space-y-unit-2">
             <li>
               <a
-                className="transition-colors hover:text-secondary"
+                className="inline-flex min-h-11 items-center transition-colors hover:text-secondary lg:min-h-0"
                 href={SITE.contactSalesMailto}
               >
                 {t("footer.resources.support")}
               </a>
             </li>
             <li>
-              <Link className="transition-colors hover:text-secondary" href="/waitlist">
+              <Link className="inline-flex min-h-11 items-center transition-colors hover:text-secondary lg:min-h-0" href="/waitlist">
                 {t("footer.resources.caseStudies")}
               </Link>
             </li>

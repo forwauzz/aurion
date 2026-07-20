@@ -38,11 +38,11 @@ export async function ContinuumSection() {
   return (
     <section
       id="continuum"
-      className="scroll-mt-24 bg-surface-container-low py-unit-16"
+      className="scroll-mt-24 bg-surface-container-low py-unit-12 md:py-unit-16"
     >
       <div className="mx-auto max-w-(--breakpoint-2xl) px-margin-mobile md:px-margin-desktop">
         <div className="mb-unit-16 text-center">
-          <h2 className="mb-unit-6 font-display text-[2rem] leading-tight font-semibold tracking-[-0.01em] text-on-surface lg:text-headline-lg">
+          <h2 className="mb-unit-6 font-display text-[1.75rem] leading-tight sm:text-[2rem] font-semibold tracking-[-0.01em] text-on-surface lg:text-headline-lg">
             {t("continuum.title")}
           </h2>
           <p className="mx-auto max-w-3xl text-body-md text-on-surface-variant lg:text-body-lg">
@@ -66,7 +66,9 @@ export async function ContinuumSection() {
                 <li key={stage.title} className="group">
                   <div
                     className={cn(
-                      "card-shadow flex h-full flex-col items-center justify-center rounded-2xl border p-unit-8 text-center transition-transform hover:-translate-y-2",
+                      // Row layout on phones keeps five stages from becoming five
+                      // full-height cards; switches to the centred stack at sm+.
+                      "card-shadow flex h-full flex-row items-center gap-unit-4 rounded-2xl border p-unit-6 text-left transition-transform sm:flex-col sm:justify-center sm:p-unit-8 sm:text-center sm:hover:-translate-y-2",
                       style.featured
                         ? "border-primary bg-primary text-on-primary"
                         : "border-outline-variant/30 bg-surface-container-lowest",
@@ -74,34 +76,37 @@ export async function ContinuumSection() {
                   >
                     <div
                       className={cn(
-                        "mb-unit-6 flex h-16 w-16 items-center justify-center rounded-full transition-transform group-hover:scale-110",
+                        "flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-transform sm:mb-unit-6 sm:h-16 sm:w-16 sm:group-hover:scale-110",
                         style.iconClass,
                       )}
                     >
-                      <Icon className="h-8 w-8" aria-hidden />
+                      <Icon className="h-6 w-6 sm:h-8 sm:w-8" aria-hidden />
                     </div>
 
-                    <h3 className="font-display text-[1.25rem] leading-snug font-semibold">
-                      {stage.title}
-                    </h3>
+                    {/* `sm:contents` dissolves this wrapper so the sm+ column layout is unchanged. */}
+                    <div className="min-w-0 sm:contents">
+                      <h3 className="font-display text-[1.125rem] leading-snug font-semibold sm:text-[1.25rem]">
+                        {stage.title}
+                      </h3>
 
-                    <p
-                      className={cn(
-                        "mt-unit-2 text-[15px] leading-relaxed",
-                        style.featured ? "text-on-primary/80" : "text-on-surface-variant",
-                      )}
-                    >
-                      {stage.body}
-                    </p>
-
-                    {stage.cta && (
-                      <Link
-                        href="/waitlist"
-                        className="mt-unit-6 rounded-lg bg-surface-container-lowest px-unit-6 py-unit-2 font-mono text-[14px] font-medium text-primary transition-colors hover:bg-surface-container-lowest/90"
+                      <p
+                        className={cn(
+                          "mt-unit-1 text-[14px] leading-relaxed sm:mt-unit-2 sm:text-[15px]",
+                          style.featured ? "text-on-primary/80" : "text-on-surface-variant",
+                        )}
                       >
-                        {stage.cta}
-                      </Link>
-                    )}
+                        {stage.body}
+                      </p>
+
+                      {stage.cta && (
+                        <Link
+                          href="/waitlist"
+                          className="mt-unit-4 inline-flex min-h-11 items-center rounded-lg bg-surface-container-lowest px-unit-6 font-mono text-[14px] font-medium text-primary transition-colors hover:bg-surface-container-lowest/90 sm:mt-unit-6 lg:min-h-0 lg:py-unit-2"
+                        >
+                          {stage.cta}
+                        </Link>
+                      )}
+                    </div>
                   </div>
 
                   {/* Progress node on the connector line */}

@@ -12,13 +12,13 @@ export async function ColleagueSection() {
   return (
     <section
       id="colleague"
-      className="scroll-mt-24 bg-surface-container-low py-unit-16"
+      className="scroll-mt-24 bg-surface-container-low py-unit-12 md:py-unit-16"
     >
       <div className="mx-auto max-w-(--breakpoint-2xl) px-margin-mobile md:px-margin-desktop">
         <div className="grid items-center gap-unit-12 lg:grid-cols-2 lg:gap-unit-16">
 
           <div className="space-y-unit-6">
-            <h2 className="font-display text-[2rem] leading-tight font-semibold tracking-[-0.01em] text-on-surface lg:text-headline-lg">
+            <h2 className="font-display text-[1.75rem] leading-tight sm:text-[2rem] font-semibold tracking-[-0.01em] text-on-surface lg:text-headline-lg">
               {t("colleague.title")}
             </h2>
             <p className="text-body-md text-on-surface-variant lg:text-body-lg">
