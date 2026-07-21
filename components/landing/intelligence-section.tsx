@@ -1,7 +1,7 @@
 import { NotebookPen, RefreshCw, type LucideIcon } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 
-type Card = { title: string; body: string }
+type Card = { title: string; body: string; shortBody: string }
 
 /**
  * Left-border accent categorizes the data type, per the card spec:
@@ -39,7 +39,11 @@ export async function IntelligenceSection() {
                 <h3 className="font-display text-headline-md font-semibold text-on-surface">
                   {card.title}
                 </h3>
-                <p className="text-body-md text-on-surface-variant lg:text-body-lg">
+                {/* Mobile takes the condensed line; desktop keeps the full case. */}
+                <p className="text-body-md text-on-surface-variant lg:hidden">
+                  {card.shortBody}
+                </p>
+                <p className="hidden text-body-md text-on-surface-variant lg:block lg:text-body-lg">
                   {card.body}
                 </p>
               </article>

@@ -41,75 +41,105 @@ export async function ContinuumSection() {
       className="scroll-mt-24 bg-surface-container-low py-unit-12 md:py-unit-16"
     >
       <div className="mx-auto max-w-(--breakpoint-2xl) px-margin-mobile md:px-margin-desktop">
-        <div className="mb-unit-16 text-center">
-          <h2 className="mb-unit-6 font-display text-[1.75rem] leading-tight sm:text-[2rem] font-semibold tracking-[-0.01em] text-on-surface lg:text-headline-lg">
+        <div className="mb-unit-8 lg:mb-unit-16 lg:text-center">
+          <h2 className="mb-unit-2 font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] text-on-surface sm:text-[2rem] lg:mb-unit-6 lg:text-headline-lg">
             {t("continuum.title")}
           </h2>
-          <p className="mx-auto max-w-3xl text-body-md text-on-surface-variant lg:text-body-lg">
+          <p className="text-body-md text-on-surface-variant lg:mx-auto lg:max-w-3xl lg:text-body-lg">
             {t("continuum.subtitle")}
           </p>
         </div>
 
-        <div className="relative">
-          {/* Connector — data carried unbroken across the journey */}
+        <div className="relative lg:mx-auto lg:max-w-none">
+          {/* Horizontal connector on desktop */}
           <div
             className="journey-line absolute top-1/2 left-0 hidden h-1 w-full -translate-y-1/2 opacity-20 lg:block"
             aria-hidden
           />
 
-          <ul className="relative z-10 grid grid-cols-1 gap-unit-6 sm:grid-cols-2 lg:grid-cols-5">
+          {/* Dashed vertical rail behind the mobile timeline */}
+          <div
+            className="absolute top-6 bottom-6 left-[23px] w-0.5 opacity-30 lg:hidden"
+            style={{
+              background:
+                "repeating-linear-gradient(to bottom, var(--primary) 0, var(--primary) 4px, transparent 4px, transparent 8px)",
+            }}
+            aria-hidden
+          />
+
+          <ul className="relative z-10 flex flex-col gap-unit-4 lg:grid lg:grid-cols-5 lg:gap-unit-6">
             {stages.map((stage, index) => {
               const style = STAGE_STYLES[index]
               const Icon = style.icon
 
               return (
-                <li key={stage.title} className="group">
+                <li key={stage.title} className="group flex items-center gap-unit-6 lg:block">
+                  {/* Timeline node — becomes the card's icon tile from lg */}
                   <div
                     className={cn(
-                      // Row layout on phones keeps five stages from becoming five
-                      // full-height cards; switches to the centred stack at sm+.
-                      "card-shadow flex h-full flex-row items-center gap-unit-4 rounded-2xl border p-unit-6 text-left transition-transform sm:flex-col sm:justify-center sm:p-unit-8 sm:text-center sm:hover:-translate-y-2",
+                      "z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full lg:hidden",
                       style.featured
-                        ? "border-primary bg-primary text-on-primary"
-                        : "border-outline-variant/30 bg-surface-container-lowest",
+                        ? "bg-primary text-on-primary ring-2 ring-primary ring-offset-2 ring-offset-surface-container-low"
+                        : "bg-surface-container-highest text-on-surface-variant",
                     )}
                   >
+                    <Icon className="h-6 w-6" aria-hidden />
+                  </div>
+
+                  <div
+                    className={cn(
+                      "flex-1 rounded-xl border p-unit-4 lg:flex lg:h-full lg:flex-col lg:items-center lg:justify-center lg:rounded-2xl lg:p-unit-8 lg:text-center lg:shadow-[0_20px_50px_rgba(0,35,149,0.08)] lg:transition-transform lg:hover:-translate-y-2",
+                      style.featured
+                        ? "border-2 border-primary bg-surface shadow-md lg:border lg:bg-primary lg:text-on-primary lg:shadow-none"
+                        : "border-outline-variant bg-surface lg:border-outline-variant/30 lg:bg-surface-container-lowest",
+                    )}
+                  >
+                    {/* Icon tile — desktop only; mobile uses the timeline node */}
                     <div
                       className={cn(
-                        "flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-transform sm:mb-unit-6 sm:h-16 sm:w-16 sm:group-hover:scale-110",
+                        "mb-unit-6 hidden h-16 w-16 items-center justify-center rounded-full transition-transform group-hover:scale-110 lg:flex",
                         style.iconClass,
                       )}
                     >
-                      <Icon className="h-6 w-6 sm:h-8 sm:w-8" aria-hidden />
+                      <Icon className="h-8 w-8" aria-hidden />
                     </div>
 
-                    {/* `sm:contents` dissolves this wrapper so the sm+ column layout is unchanged. */}
-                    <div className="min-w-0 sm:contents">
-                      <h3 className="font-display text-[1.125rem] leading-snug font-semibold sm:text-[1.25rem]">
-                        {stage.title}
-                      </h3>
-
-                      <p
-                        className={cn(
-                          "mt-unit-1 text-[14px] leading-relaxed sm:mt-unit-2 sm:text-[15px]",
-                          style.featured ? "text-on-primary/80" : "text-on-surface-variant",
-                        )}
-                      >
-                        {stage.body}
-                      </p>
-
-                      {stage.cta && (
-                        <Link
-                          href="/waitlist"
-                          className="mt-unit-4 inline-flex min-h-11 items-center rounded-lg bg-surface-container-lowest px-unit-6 font-mono text-[14px] font-medium text-primary transition-colors hover:bg-surface-container-lowest/90 sm:mt-unit-6 lg:min-h-0 lg:py-unit-2"
-                        >
-                          {stage.cta}
-                        </Link>
+                    <h3
+                      className={cn(
+                        "font-display text-[1rem] leading-snug font-semibold lg:text-[1.25rem]",
+                        style.featured && "text-primary lg:text-on-primary",
                       )}
-                    </div>
+                    >
+                      {stage.title}
+                    </h3>
+
+                    {/*
+                      Mobile shows body copy only on the active stage, per the
+                      design — five paragraphs would bury the timeline.
+                    */}
+                    <p
+                      className={cn(
+                        "text-[12px] leading-relaxed lg:mt-unit-2 lg:block lg:text-[15px]",
+                        style.featured ? "mt-unit-1 block" : "hidden",
+                        style.featured
+                          ? "text-on-surface-variant lg:text-on-primary/80"
+                          : "text-on-surface-variant",
+                      )}
+                    >
+                      {stage.body}
+                    </p>
+
+                    {stage.cta && (
+                      <Link
+                        href="/waitlist"
+                        className="mt-unit-4 inline-flex min-h-11 items-center rounded-lg bg-primary px-unit-6 font-mono text-[13px] font-medium text-on-primary transition-colors lg:mt-unit-6 lg:min-h-0 lg:bg-surface-container-lowest lg:py-unit-2 lg:text-[14px] lg:text-primary lg:hover:bg-surface-container-lowest/90"
+                      >
+                        {stage.cta}
+                      </Link>
+                    )}
                   </div>
 
-                  {/* Progress node on the connector line */}
+                  {/* Progress node on the desktop connector */}
                   <div className="mt-unit-6 hidden justify-center lg:flex" aria-hidden>
                     <span className={cn("block h-4 w-4 rounded-full", style.dotClass)} />
                   </div>

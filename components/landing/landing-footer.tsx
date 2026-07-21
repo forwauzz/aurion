@@ -1,4 +1,4 @@
-import { ChevronRight } from "lucide-react"
+import { ChevronRight, ShieldCheck } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 
 import { PeriMark } from "@/components/landing/peri-mark"
@@ -14,6 +14,7 @@ const PLATFORM_LINKS = [
 
 export async function LandingFooter() {
   const t = await getTranslations("common")
+  const tHome = await getTranslations("home")
 
   return (
     <footer className="w-full border-t border-outline-variant/20 bg-surface-container-low py-unit-12 md:py-unit-16">
@@ -31,7 +32,7 @@ export async function LandingFooter() {
           </p>
         </div>
 
-        <div className="space-y-unit-4">
+        <div className="hidden space-y-unit-4 lg:block">
           <h2 className="font-mono text-[13px] font-bold tracking-widest text-on-surface uppercase">
             {t("footer.platform.title")}
           </h2>
@@ -46,7 +47,7 @@ export async function LandingFooter() {
           </ul>
         </div>
 
-        <div className="space-y-unit-4">
+        <div className="hidden space-y-unit-4 lg:block">
           <h2 className="font-mono text-[13px] font-bold tracking-widest text-on-surface uppercase">
             {t("footer.resources.title")}
           </h2>
@@ -67,7 +68,7 @@ export async function LandingFooter() {
           </ul>
         </div>
 
-        <div className="space-y-unit-4">
+        <div className="hidden space-y-unit-4 lg:block">
           <h2 className="font-mono text-[13px] font-bold tracking-widest text-on-surface uppercase">
             {t("footer.subscribe.title")}
           </h2>
@@ -84,7 +85,20 @@ export async function LandingFooter() {
         </div>
       </div>
 
-      <div className="mx-auto mt-unit-16 max-w-(--breakpoint-2xl) border-t border-outline-variant/20 px-margin-mobile pt-unit-12 text-center md:px-margin-desktop">
+      <div className="mx-auto mt-unit-12 max-w-(--breakpoint-2xl) border-t border-outline-variant/20 px-margin-mobile pt-unit-8 text-center md:px-margin-desktop lg:mt-unit-16 lg:pt-unit-12">
+        {/* Reassurance CTA — mobile only; desktop carries this in its own section */}
+        <Link
+          href="/waitlist"
+          className="mb-unit-8 flex min-h-14 w-full items-center justify-center gap-unit-2 rounded-xl border-[1.5px] border-primary font-mono text-[15px] font-bold text-primary transition-colors active:bg-primary/5 lg:hidden"
+        >
+          <ShieldCheck className="h-5 w-5" aria-hidden />
+          {tHome("philosophy.title")}
+        </Link>
+
+        <p className="mb-unit-2 font-mono text-[13px] font-bold tracking-widest text-on-surface uppercase lg:hidden">
+          {t("company")}
+        </p>
+
         <p className="font-mono text-[13px] text-on-surface-variant opacity-70">
           {t("footer.copyright", {
             year: new Date().getFullYear(),

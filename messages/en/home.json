@@ -1,7 +1,7 @@
 {
   "hero": {
-    "badge": "AI-Powered Clinical Excellence",
-    "titleLead": "Personalized Clinical Intelligence.",
+    "badge": "Introducing Clinical Memory",
+    "titleLead": "Your clinical digital twin.",
     "titleAccent": "Ask Peri.",
     "subtitle": "The evolving clinical intelligence that follows you and your patient across the continuum of care — learning from your expertise to build a unique clinical memory.",
     "scheduleDemo": "Schedule a demo",
@@ -13,7 +13,6 @@
     },
     "imageAlt": "PeriTwin digital twin technology — a holographic patient model displayed in a clinical research lab"
   },
-
   "continuum": {
     "title": "The Continuum of Care",
     "subtitle": "Ensuring intelligence is never lost. PeriTwin is with the patient from intake through recovery.",
@@ -41,7 +40,6 @@
       }
     ]
   },
-
   "wearable": {
     "title": "Wearable Integration",
     "bodyLead": "Peri",
@@ -51,23 +49,27 @@
     "streamStatus": "Connected",
     "streamCaption": "Capturing clinical intent and surgical technique via multimodal wearables.",
     "imageAltPrimary": "Surgeon in an operating room wearing PeriTwin smart glasses and a chest-mounted capture device",
-    "imageAltSecondary": "Plastic surgeon in clinic wearing PeriTwin smart glasses and a coat-mounted capture device"
+    "imageAltSecondary": "Plastic surgeon in clinic wearing PeriTwin smart glasses and a coat-mounted capture device",
+    "mobileTitle": "Peri sees and hears everything.",
+    "streamTimecode": "00:12:45",
+    "streamPrimaryRole": "Dr. Evelyn Reed • Primary",
+    "streamSecondaryRole": "Dr. Marcus Thorne • Assist"
   },
-
   "intelligence": {
     "title": "Intelligence That Learns From You",
     "cards": [
       {
         "title": "Personalized Memory",
-        "body": "Your digital twin gets smarter with every interaction, synthesizing your unique surgical techniques with real-time data to highlight important clinical insights and automate your documentation workflow — acting as a seamless extension of your expertise."
+        "body": "Your digital twin gets smarter with every interaction, synthesizing your unique surgical techniques with real-time data to highlight important clinical insights and automate your documentation workflow — acting as a seamless extension of your expertise.",
+        "shortBody": "Peri catalogs your specific techniques, preferences, and clinical nuances across every encounter."
       },
       {
         "title": "Interoperable Intelligence",
-        "body": "Deep integration with EMR/EHR systems (Epic, Cerner) allows PeriTwin to document clinical findings on your behalf. As the physician's digital twin, Peri performs tasks as requested during procedures and surgeries, ensuring your clinical memory is always current without manual data entry."
+        "body": "Deep integration with EMR/EHR systems (Epic, Cerner) allows PeriTwin to document clinical findings on your behalf. As the physician's digital twin, Peri performs tasks as requested during procedures and surgeries, ensuring your clinical memory is always current without manual data entry.",
+        "shortBody": "A physician's digital twin narrative that grows more accurate with every data point integrated."
       }
     ]
   },
-
   "workbench": {
     "title": "The Clinical Workbench",
     "subtitle": "Optimized decision-making through assistive clinical insights tailored to you.",
@@ -104,9 +106,9 @@
       "analytics": "Analytics",
       "history": "History",
       "settings": "Settings"
-    }
+    },
+    "xrayLabel": "AP Knee X-ray • L"
   },
-
   "colleague": {
     "title": "Your Digital Colleague",
     "body": "Peri serves as your clinical digital twin — a colleague to bounce ideas off for tough cases. It removes clinical isolation, decreases cognitive burden, and lets you return to the heart of medicine: patient care.",
@@ -121,13 +123,11 @@
       }
     ]
   },
-
   "philosophy": {
     "title": "Built for doctors, by doctors.",
     "body": "Our mission is to return the focus to patient-centered medicine. Join the community of clinicians reclaiming their practice through personalized digital intelligence.",
     "cta": "Try the pilot"
   },
-
   "video": {
     "title": "PeriTwin in practice",
     "description": "See how Peri captures a clinical encounter and turns it into a structured note.",

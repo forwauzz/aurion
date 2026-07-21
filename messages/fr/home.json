@@ -1,7 +1,7 @@
 {
   "hero": {
-    "badge": "Excellence clinique augmentée par l'IA",
-    "titleLead": "L'intelligence clinique personnalisée.",
+    "badge": "La mémoire clinique arrive",
+    "titleLead": "Votre jumeau numérique clinique.",
     "titleAccent": "Demandez à Peri.",
     "subtitle": "L'intelligence clinique évolutive qui vous suit, vous et votre patient, tout au long du continuum de soins — apprenant de votre expertise pour bâtir une mémoire clinique unique.",
     "scheduleDemo": "Planifier une démo",
@@ -13,7 +13,6 @@
     },
     "imageAlt": "Technologie de jumeau numérique PeriTwin — modèle holographique d'un patient dans un laboratoire de recherche clinique"
   },
-
   "continuum": {
     "title": "Le continuum de soins",
     "subtitle": "Pour que l'intelligence ne se perde jamais. PeriTwin accompagne le patient de l'admission au rétablissement.",
@@ -41,7 +40,6 @@
       }
     ]
   },
-
   "wearable": {
     "title": "Intégration des objets connectés",
     "bodyLead": "Peri",
@@ -51,23 +49,27 @@
     "streamStatus": "Connecté",
     "streamCaption": "Captation de l'intention clinique et de la technique chirurgicale par dispositifs multimodaux.",
     "imageAltPrimary": "Chirurgien au bloc opératoire portant les lunettes intelligentes PeriTwin et un dispositif de captation thoracique",
-    "imageAltSecondary": "Chirurgienne plasticienne en clinique portant les lunettes intelligentes PeriTwin et un dispositif de captation sur sa blouse"
+    "imageAltSecondary": "Chirurgienne plasticienne en clinique portant les lunettes intelligentes PeriTwin et un dispositif de captation sur sa blouse",
+    "mobileTitle": "Peri voit et entend tout.",
+    "streamTimecode": "00:12:45",
+    "streamPrimaryRole": "Dre Evelyn Reed • Principale",
+    "streamSecondaryRole": "Dr Marcus Thorne • Assistant"
   },
-
   "intelligence": {
     "title": "Une intelligence qui apprend de vous",
     "cards": [
       {
         "title": "Mémoire personnalisée",
-        "body": "Votre jumeau numérique s'affine à chaque interaction, en croisant vos techniques chirurgicales avec les données en temps réel pour faire ressortir les constats importants et automatiser votre documentation — un prolongement naturel de votre expertise."
+        "body": "Votre jumeau numérique s'affine à chaque interaction, en croisant vos techniques chirurgicales avec les données en temps réel pour faire ressortir les constats importants et automatiser votre documentation — un prolongement naturel de votre expertise.",
+        "shortBody": "Peri répertorie vos techniques, vos préférences et vos nuances cliniques à chaque rencontre."
       },
       {
         "title": "Intelligence interopérable",
-        "body": "Une intégration en profondeur aux systèmes DME/DSE (Epic, Cerner) permet à PeriTwin de documenter les constats cliniques en votre nom. En tant que jumeau numérique du médecin, Peri exécute les tâches demandées pendant les interventions, gardant votre mémoire clinique à jour sans saisie manuelle."
+        "body": "Une intégration en profondeur aux systèmes DME/DSE (Epic, Cerner) permet à PeriTwin de documenter les constats cliniques en votre nom. En tant que jumeau numérique du médecin, Peri exécute les tâches demandées pendant les interventions, gardant votre mémoire clinique à jour sans saisie manuelle.",
+        "shortBody": "Le récit du jumeau numérique du médecin, plus juste à chaque donnée intégrée."
       }
     ]
   },
-
   "workbench": {
     "title": "L'établi clinique",
     "subtitle": "Une prise de décision optimisée grâce à des analyses cliniques adaptées à votre pratique.",
@@ -104,9 +106,9 @@
       "analytics": "Analyses",
       "history": "Historique",
       "settings": "Paramètres"
-    }
+    },
+    "xrayLabel": "Genou de face • G"
   },
-
   "colleague": {
     "title": "Votre collègue numérique",
     "body": "Peri est votre jumeau numérique clinique — un collègue avec qui confronter vos idées sur les cas difficiles. Il rompt l'isolement clinique, allège la charge cognitive et vous ramène à l'essentiel de la médecine : le soin au patient.",
@@ -121,13 +123,11 @@
       }
     ]
   },
-
   "philosophy": {
     "title": "Conçu par des médecins, pour des médecins.",
     "body": "Notre mission : remettre la médecine centrée sur le patient au premier plan. Rejoignez la communauté de cliniciens qui reprennent la main sur leur pratique grâce à l'intelligence numérique personnalisée.",
     "cta": "Essayer le pilote"
   },
-
   "video": {
     "title": "PeriTwin en pratique",
     "description": "Découvrez comment Peri capte une rencontre clinique et la transforme en note structurée.",
