@@ -1,7 +1,7 @@
 import { ChevronRight, ShieldCheck } from "lucide-react"
+import Image from "next/image"
 import { getTranslations } from "next-intl/server"
 
-import { PeriMark } from "@/components/landing/peri-mark"
 import { Link } from "@/i18n/navigation"
 import { SITE } from "@/lib/site"
 
@@ -21,15 +21,14 @@ export async function LandingFooter() {
       <div className="mx-auto grid max-w-(--breakpoint-2xl) grid-cols-1 gap-unit-12 px-margin-mobile md:grid-cols-2 md:px-margin-desktop lg:grid-cols-4 lg:gap-gutter">
 
         <div className="space-y-unit-4">
-          <div className="flex items-center gap-unit-3">
-            <PeriMark className="h-11 w-11" />
-            <span className="font-display text-[1.375rem] font-bold text-primary">
-              {t("brand")}
-            </span>
-          </div>
-          <p className="max-w-xs text-[15px] leading-relaxed text-on-surface-variant">
-            {t("footer.tagline")}
-          </p>
+          {/* Full lockup — the tagline is part of the artwork, so no separate line */}
+          <Image
+            src="/peritwin-logo.png"
+            alt={`${t("brand")} — ${t("footer.tagline")}`}
+            width={1248}
+            height={667}
+            className="h-auto w-full max-w-[260px]"
+          />
         </div>
 
         <div className="hidden space-y-unit-4 lg:block">

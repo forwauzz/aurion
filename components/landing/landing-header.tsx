@@ -1,11 +1,11 @@
 "use client"
 
 import { Menu, X } from "lucide-react"
+import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 
 import { LanguageSwitcher } from "@/components/language-switcher"
-import { PeriMark } from "@/components/landing/peri-mark"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 import { SITE } from "@/lib/site"
@@ -28,13 +28,18 @@ export function LandingHeader() {
         {/* Wordmark */}
         <Link
           href="/"
-          className="flex min-h-11 shrink-0 items-center gap-unit-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="flex min-h-11 shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           aria-label={`${t("brand")} — ${t("nav.home")}`}
         >
-          <PeriMark className="h-9 w-9" />
-          <span className="font-display text-[19px] leading-none font-bold tracking-tight text-on-surface">
-            {t("brand")}
-          </span>
+          {/* Icon + wordmark lockup, tagline omitted so it stays legible at nav height */}
+          <Image
+            src="/peritwin-nav.png"
+            alt={t("brand")}
+            width={901}
+            height={250}
+            priority
+            className="h-9 w-auto md:h-10"
+          />
         </Link>
 
         {/* Section nav — desktop */}
