@@ -38,7 +38,7 @@ export function LandingHeader() {
             width={901}
             height={250}
             priority
-            className="h-9 w-auto md:h-10"
+            className="h-11 w-auto md:h-14 lg:h-16"
           />
         </Link>
 
