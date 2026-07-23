@@ -21,17 +21,16 @@
       "continuum": "Journey continuum",
       "interoperability": "Interoperability"
     },
-    "resources": {
-      "title": "Resources",
-      "privacy": "Privacy policy",
-      "terms": "Terms of service",
-      "caseStudies": "Case studies",
-      "support": "Support"
+    "company": {
+      "title": "Company",
+      "pilots": "Pilots",
+      "partners": "Partners",
+      "contact": "Contact us"
     },
-    "subscribe": {
-      "title": "Stay in the loop",
-      "body": "Join the pilot list to receive our quarterly clinical insight report.",
-      "submit": "Join the waitlist"
+    "connect": {
+      "title": "Get in touch",
+      "body": "Book a demo, join a pilot, or ask us anything.",
+      "submit": "Contact us"
     }
   }
 }

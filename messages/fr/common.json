@@ -21,17 +21,16 @@
       "continuum": "Continuum de soins",
       "interoperability": "Interopérabilité"
     },
-    "resources": {
-      "title": "Ressources",
-      "privacy": "Politique de confidentialité",
-      "terms": "Conditions d'utilisation",
-      "caseStudies": "Études de cas",
-      "support": "Assistance"
+    "company": {
+      "title": "Entreprise",
+      "pilots": "Pilotes",
+      "partners": "Partenaires",
+      "contact": "Nous joindre"
     },
-    "subscribe": {
-      "title": "Restez informé",
-      "body": "Inscrivez-vous au pilote pour recevoir notre rapport trimestriel d'analyses cliniques.",
-      "submit": "Rejoindre la liste"
+    "connect": {
+      "title": "Écrivez-nous",
+      "body": "Réservez une démo, joignez un pilote ou posez-nous vos questions.",
+      "submit": "Nous joindre"
     }
   }
 }

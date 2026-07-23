@@ -8,7 +8,6 @@ import { useState } from "react"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
-import { SITE } from "@/lib/site"
 
 const SECTIONS = [
   { href: "#continuum", key: "continuum" },
@@ -62,7 +61,7 @@ export function LandingHeader() {
             asChild
             className="hidden h-11 rounded-lg bg-secondary px-unit-6 font-mono text-[14px] font-medium text-on-secondary transition-all hover:bg-secondary/90 active:scale-95 sm:inline-flex"
           >
-            <a href={SITE.bookDemoMailto}>{t("nav.requestDemo")}</a>
+            <Link href="/contact">{t("nav.requestDemo")}</Link>
           </Button>
 
           {/* Mobile menu toggle */}
@@ -101,7 +100,7 @@ export function LandingHeader() {
                 asChild
                 className="h-12 rounded-lg bg-secondary font-mono text-[15px] font-medium text-on-secondary hover:bg-secondary/90 sm:hidden"
               >
-                <a href={SITE.bookDemoMailto}>{t("nav.requestDemo")}</a>
+                <Link href="/contact">{t("nav.requestDemo")}</Link>
               </Button>
             </li>
           </ul>

@@ -131,7 +131,7 @@ export async function ContinuumSection() {
 
                     {stage.cta && (
                       <Link
-                        href="/waitlist"
+                        href="/contact"
                         className="mt-unit-4 inline-flex min-h-11 items-center rounded-lg bg-primary px-unit-6 font-mono text-[13px] font-medium text-on-primary transition-colors lg:mt-unit-6 lg:min-h-0 lg:bg-surface-container-lowest lg:py-unit-2 lg:text-[14px] lg:text-primary lg:hover:bg-surface-container-lowest/90"
                       >
                         {stage.cta}

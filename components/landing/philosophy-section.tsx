@@ -23,7 +23,7 @@ export async function PhilosophySection() {
           asChild
           className="h-auto rounded-xl bg-secondary px-unit-12 py-unit-6 font-display text-[1.125rem] font-bold text-on-secondary shadow-xl transition-transform hover:scale-105 hover:bg-secondary active:scale-95"
         >
-          <Link href="/waitlist">{t("philosophy.cta")}</Link>
+          <Link href="/contact">{t("philosophy.cta")}</Link>
         </Button>
       </div>
     </section>
