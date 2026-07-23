@@ -5,7 +5,6 @@ import { getTranslations } from "next-intl/server"
 import { WatchVideoButton } from "@/components/landing/watch-video-button"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
-import { SITE } from "@/lib/site"
 
 export async function HeroSection() {
   const t = await getTranslations("home")
@@ -44,15 +43,20 @@ export async function HeroSection() {
             asChild
             className="mt-unit-8 h-auto w-full rounded-xl bg-linear-to-br from-primary to-secondary px-unit-8 py-unit-4 font-mono text-[15px] font-medium text-on-primary shadow-lg shadow-primary/25 transition-transform active:scale-[0.98] sm:w-auto lg:hidden"
           >
-            <Link href="/waitlist">{t("philosophy.cta")}</Link>
+            <Link href="/contact">{t("philosophy.cta")}</Link>
           </Button>
+
+          {/* Mobile: watch-video sits under the primary CTA so it's reachable on phones too. */}
+          <div className="mt-unit-4 lg:hidden">
+            <WatchVideoButton />
+          </div>
 
           <div className="mt-unit-8 hidden flex-wrap items-center gap-unit-4 lg:flex">
             <Button
               asChild
               className="h-auto rounded-lg bg-secondary px-unit-8 py-unit-4 font-mono text-[15px] font-medium text-on-secondary shadow-xl transition-all hover:bg-secondary/90 active:scale-95"
             >
-              <a href={SITE.bookDemoMailto}>{t("hero.scheduleDemo")}</a>
+              <Link href="/contact">{t("hero.scheduleDemo")}</Link>
             </Button>
             <WatchVideoButton />
           </div>

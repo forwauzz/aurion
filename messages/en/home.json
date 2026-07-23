@@ -14,7 +14,7 @@
     "imageAlt": "PeriTwin digital twin technology — a holographic patient model displayed in a clinical research lab"
   },
   "continuum": {
-    "title": "The Continuum of Care",
+    "title": "The Patient Journey",
     "subtitle": "Ensuring intelligence is never lost. PeriTwin is with the patient from intake through recovery.",
     "stages": [
       {
@@ -48,8 +48,8 @@
     "streamLabel": "Live multimodal stream",
     "streamStatus": "Connected",
     "streamCaption": "Capturing clinical intent and surgical technique via multimodal wearables.",
-    "imageAltPrimary": "Surgeon in an operating room wearing PeriTwin smart glasses and a chest-mounted capture device",
-    "imageAltSecondary": "Plastic surgeon in clinic wearing PeriTwin smart glasses and a coat-mounted capture device",
+    "imageAltPrimary": "Point-of-view of an orthopedic procedure through PeriTwin smart glasses, with a live surgical navigation overlay and patient vitals",
+    "imageAltSecondary": "Wide view of an operating room where a surgeon wears PeriTwin smart glasses, with clinical dashboards and a digital twin on the wall monitors",
     "mobileTitle": "Peri sees and hears everything.",
     "streamTimecode": "00:12:45",
     "streamPrimaryRole": "Dr. Evelyn Reed • Primary",
@@ -71,7 +71,7 @@
     ]
   },
   "workbench": {
-    "title": "The Clinical Workbench",
+    "title": "The Clinical Dashboard",
     "subtitle": "Optimized decision-making through assistive clinical insights tailored to you.",
     "statusChip": "Status: Stable",
     "engineChip": "AI Engine: Active",

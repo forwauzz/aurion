@@ -1,14 +1,13 @@
 "use client"
 
 import { Menu, X } from "lucide-react"
+import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 
 import { LanguageSwitcher } from "@/components/language-switcher"
-import { PeriMark } from "@/components/landing/peri-mark"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
-import { SITE } from "@/lib/site"
 
 const SECTIONS = [
   { href: "#continuum", key: "continuum" },
@@ -28,13 +27,18 @@ export function LandingHeader() {
         {/* Wordmark */}
         <Link
           href="/"
-          className="flex min-h-11 shrink-0 items-center gap-unit-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="flex min-h-11 shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           aria-label={`${t("brand")} — ${t("nav.home")}`}
         >
-          <PeriMark className="h-9 w-9" />
-          <span className="font-display text-[19px] leading-none font-bold tracking-tight text-on-surface">
-            {t("brand")}
-          </span>
+          {/* Icon + wordmark lockup, tagline omitted so it stays legible at nav height */}
+          <Image
+            src="/peritwin-nav.png"
+            alt={t("brand")}
+            width={901}
+            height={250}
+            priority
+            className="h-11 w-auto md:h-14 lg:h-16"
+          />
         </Link>
 
         {/* Section nav — desktop */}
@@ -57,7 +61,7 @@ export function LandingHeader() {
             asChild
             className="hidden h-11 rounded-lg bg-secondary px-unit-6 font-mono text-[14px] font-medium text-on-secondary transition-all hover:bg-secondary/90 active:scale-95 sm:inline-flex"
           >
-            <a href={SITE.bookDemoMailto}>{t("nav.requestDemo")}</a>
+            <Link href="/contact">{t("nav.requestDemo")}</Link>
           </Button>
 
           {/* Mobile menu toggle */}
@@ -96,7 +100,7 @@ export function LandingHeader() {
                 asChild
                 className="h-12 rounded-lg bg-secondary font-mono text-[15px] font-medium text-on-secondary hover:bg-secondary/90 sm:hidden"
               >
-                <a href={SITE.bookDemoMailto}>{t("nav.requestDemo")}</a>
+                <Link href="/contact">{t("nav.requestDemo")}</Link>
               </Button>
             </li>
           </ul>

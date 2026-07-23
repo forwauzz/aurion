@@ -20,6 +20,7 @@ export const SITE = {
     "mailto:contact@aurion.health?subject=Request%20a%20demo%20%E2%80%94%20PeriTwin",
   contactSalesMailto:
     "mailto:contact@aurion.health?subject=Enterprise%20inquiry%20%E2%80%94%20PeriTwin",
-  /** Demo reel played by the hero's "Watch video" control. */
-  heroVideo: "/exam-video-1.mp4",
+  /** Demo reel played by the hero's "Watch video" control. Click-to-play only. */
+  heroVideo: "/peritwin-demo.mp4",
+  heroVideoPoster: "/peritwin-demo-poster.jpg",
 }

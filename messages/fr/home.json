@@ -14,7 +14,7 @@
     "imageAlt": "Technologie de jumeau numérique PeriTwin — modèle holographique d'un patient dans un laboratoire de recherche clinique"
   },
   "continuum": {
-    "title": "Le continuum de soins",
+    "title": "Le parcours du patient",
     "subtitle": "Pour que l'intelligence ne se perde jamais. PeriTwin accompagne le patient de l'admission au rétablissement.",
     "stages": [
       {
@@ -48,8 +48,8 @@
     "streamLabel": "Flux multimodal en direct",
     "streamStatus": "Connecté",
     "streamCaption": "Captation de l'intention clinique et de la technique chirurgicale par dispositifs multimodaux.",
-    "imageAltPrimary": "Chirurgien au bloc opératoire portant les lunettes intelligentes PeriTwin et un dispositif de captation thoracique",
-    "imageAltSecondary": "Chirurgienne plasticienne en clinique portant les lunettes intelligentes PeriTwin et un dispositif de captation sur sa blouse",
+    "imageAltPrimary": "Vue subjective d'une intervention orthopédique à travers les lunettes intelligentes PeriTwin, avec superposition de navigation chirurgicale en direct et signes vitaux du patient",
+    "imageAltSecondary": "Vue d'ensemble d'un bloc opératoire où un chirurgien porte les lunettes intelligentes PeriTwin, avec tableaux de bord cliniques et jumeau numérique affichés aux écrans muraux",
     "mobileTitle": "Peri voit et entend tout.",
     "streamTimecode": "00:12:45",
     "streamPrimaryRole": "Dre Evelyn Reed • Principale",
@@ -71,7 +71,7 @@
     ]
   },
   "workbench": {
-    "title": "L'établi clinique",
+    "title": "Le tableau de bord clinique",
     "subtitle": "Une prise de décision optimisée grâce à des analyses cliniques adaptées à votre pratique.",
     "statusChip": "État : stable",
     "engineChip": "Moteur IA : actif",
