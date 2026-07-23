@@ -12,10 +12,10 @@ const PLATFORM_LINKS = [
   { key: "interoperability", href: "#colleague" },
 ] as const
 
-/** Company column — real routes, so no CTA is left without a home. */
+/** Company column — Physician portal renders first, purple-outlined; rest are internal routes. */
 const COMPANY_LINKS = [
-  { key: "pilots", href: "/pilots" },
   { key: "partners", href: "/partners" },
+  { key: "pilots", href: "/pilots" },
   { key: "contact", href: "/contact" },
 ] as const
 
@@ -58,6 +58,17 @@ export async function LandingFooter() {
             {t("footer.company.title")}
           </h2>
           <ul className="text-[15px] text-on-surface-variant space-y-unit-1 lg:space-y-unit-2">
+            {/* Physician portal — purple outline so it stands out; external app */}
+            <li>
+              <a
+                href={SITE.physicianPortalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="my-unit-1 inline-flex min-h-11 items-center rounded-lg border-[1.5px] border-secondary px-unit-4 font-medium text-secondary transition-colors hover:bg-secondary/5 lg:min-h-0 lg:py-unit-2"
+              >
+                {t("footer.company.physicianPortal")}
+              </a>
+            </li>
             {COMPANY_LINKS.map((link) => (
               <li key={link.key}>
                 <Link

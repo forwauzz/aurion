@@ -1,9 +1,9 @@
 {
   "hero": {
     "badge": "La mémoire clinique arrive",
-    "titleLead": "Votre jumeau numérique clinique.",
+    "titleLead": "Votre jumeau clinique intelligent.",
     "titleAccent": "Demandez à Peri.",
-    "subtitle": "L'intelligence clinique évolutive qui vous suit, vous et votre patient, tout au long du continuum de soins — apprenant de votre expertise pour bâtir une mémoire clinique unique.",
+    "subtitle": "L'intelligence clinique évolutive qui accompagne le médecin et son patient tout au long du continuum de soins, en apprenant de votre expertise afin de bâtir une mémoire clinique unique.",
     "scheduleDemo": "Planifier une démo",
     "watchVideo": "Voir la vidéo",
     "trustedBy": "La confiance des grandes institutions chirurgicales",
@@ -32,7 +32,7 @@
       {
         "title": "Bloc opératoire",
         "body": "Captation ambiante en temps réel de la technique chirurgicale.",
-        "cta": "Essayer le pilote"
+        "cta": "Tester la version pilote"
       },
       {
         "title": "Postopératoire",
@@ -56,7 +56,7 @@
     "streamSecondaryRole": "Dr Marcus Thorne • Assistant"
   },
   "intelligence": {
-    "title": "Une intelligence qui apprend de vous",
+    "title": "Une intelligence qui apprend avec vous",
     "cards": [
       {
         "title": "Mémoire personnalisée",
@@ -65,8 +65,8 @@
       },
       {
         "title": "Intelligence interopérable",
-        "body": "Une intégration en profondeur aux systèmes DME/DSE (Epic, Cerner) permet à PeriTwin de documenter les constats cliniques en votre nom. En tant que jumeau numérique du médecin, Peri exécute les tâches demandées pendant les interventions, gardant votre mémoire clinique à jour sans saisie manuelle.",
-        "shortBody": "Le récit du jumeau numérique du médecin, plus juste à chaque donnée intégrée."
+        "body": "Le jumeau numérique du médecin, dont le récit clinique s'enrichit à chaque donnée intégrée.",
+        "shortBody": "Le jumeau numérique du médecin, dont le récit clinique s'enrichit à chaque donnée intégrée."
       }
     ]
   },
@@ -111,7 +111,7 @@
   },
   "colleague": {
     "title": "Votre collègue numérique",
-    "body": "Peri est votre jumeau numérique clinique — un collègue avec qui confronter vos idées sur les cas difficiles. Il rompt l'isolement clinique, allège la charge cognitive et vous ramène à l'essentiel de la médecine : le soin au patient.",
+    "body": "Peri est votre jumeau clinique intelligent — un collègue avec qui réfléchir aux cas les plus complexes. Il rompt l'isolement clinique, allège votre charge cognitive et vous permet de vous consacrer à l'essentiel : le patient.",
     "cards": [
       {
         "title": "Intégration au DME",
@@ -126,7 +126,7 @@
   "philosophy": {
     "title": "Conçu par des médecins, pour des médecins.",
     "body": "Notre mission : remettre la médecine centrée sur le patient au premier plan. Rejoignez la communauté de cliniciens qui reprennent la main sur leur pratique grâce à l'intelligence numérique personnalisée.",
-    "cta": "Essayer le pilote"
+    "cta": "Tester la version pilote"
   },
   "video": {
     "title": "PeriTwin en pratique",

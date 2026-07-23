@@ -8,11 +8,15 @@
     "workbench": "Tableau de bord",
     "colleague": "Collègue numérique",
     "requestDemo": "Demander une démo",
+    "physicianPortal": "Portail médecin",
+    "partners": "Partenaires",
+    "pilots": "Pilotes",
+    "contact": "Nous joindre",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu"
   },
   "footer": {
-    "tagline": "Votre jumeau numérique clinique. Demandez à Peri.",
+    "tagline": "Votre jumeau clinique intelligent. Demandez à Peri.",
     "copyright": "© {year} {company}. PeriTwin AI. L'intelligence clinique au service des soins de demain.",
     "platform": {
       "title": "Plateforme",
@@ -23,8 +27,9 @@
     },
     "company": {
       "title": "Entreprise",
-      "pilots": "Pilotes",
+      "physicianPortal": "Portail médecin",
       "partners": "Partenaires",
+      "pilots": "Pilotes",
       "contact": "Nous joindre"
     },
     "connect": {

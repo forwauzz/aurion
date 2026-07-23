@@ -8,6 +8,10 @@
     "workbench": "Dashboard",
     "colleague": "Digital Colleague",
     "requestDemo": "Request demo",
+    "physicianPortal": "Physician portal",
+    "partners": "Partners",
+    "pilots": "Pilots",
+    "contact": "Contact us",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
@@ -23,8 +27,9 @@
     },
     "company": {
       "title": "Company",
-      "pilots": "Pilots",
+      "physicianPortal": "Physician portal",
       "partners": "Partners",
+      "pilots": "Pilots",
       "contact": "Contact us"
     },
     "connect": {
