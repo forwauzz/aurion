@@ -3,9 +3,9 @@
   "company": "Aurion Intelligence",
   "nav": {
     "home": "Accueil",
-    "continuum": "Continuum",
+    "continuum": "Parcours du patient",
     "platform": "Plateforme",
-    "workbench": "Établi",
+    "workbench": "Tableau de bord",
     "colleague": "Collègue numérique",
     "requestDemo": "Demander une démo",
     "openMenu": "Ouvrir le menu",
@@ -18,7 +18,7 @@
       "title": "Plateforme",
       "digitalTwin": "Noyau du jumeau numérique",
       "diagnostics": "Diagnostics IA",
-      "continuum": "Continuum de soins",
+      "continuum": "Parcours du patient",
       "interoperability": "Interopérabilité"
     },
     "company": {

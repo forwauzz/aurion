@@ -14,7 +14,7 @@
     "imageAlt": "Technologie de jumeau numérique PeriTwin — modèle holographique d'un patient dans un laboratoire de recherche clinique"
   },
   "continuum": {
-    "title": "Le continuum de soins",
+    "title": "Le parcours du patient",
     "subtitle": "Pour que l'intelligence ne se perde jamais. PeriTwin accompagne le patient de l'admission au rétablissement.",
     "stages": [
       {
@@ -71,7 +71,7 @@
     ]
   },
   "workbench": {
-    "title": "L'établi clinique",
+    "title": "Le tableau de bord clinique",
     "subtitle": "Une prise de décision optimisée grâce à des analyses cliniques adaptées à votre pratique.",
     "statusChip": "État : stable",
     "engineChip": "Moteur IA : actif",

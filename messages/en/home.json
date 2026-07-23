@@ -14,7 +14,7 @@
     "imageAlt": "PeriTwin digital twin technology — a holographic patient model displayed in a clinical research lab"
   },
   "continuum": {
-    "title": "The Continuum of Care",
+    "title": "The Patient Journey",
     "subtitle": "Ensuring intelligence is never lost. PeriTwin is with the patient from intake through recovery.",
     "stages": [
       {
@@ -71,7 +71,7 @@
     ]
   },
   "workbench": {
-    "title": "The Clinical Workbench",
+    "title": "The Clinical Dashboard",
     "subtitle": "Optimized decision-making through assistive clinical insights tailored to you.",
     "statusChip": "Status: Stable",
     "engineChip": "AI Engine: Active",
