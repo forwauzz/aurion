@@ -2,6 +2,7 @@ import { BrainCircuit, Sparkles } from "lucide-react"
 import Image from "next/image"
 import { getTranslations } from "next-intl/server"
 
+import { WatchVideoButton } from "@/components/landing/watch-video-button"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 
@@ -45,6 +46,11 @@ export async function HeroSection() {
             <Link href="/contact">{t("philosophy.cta")}</Link>
           </Button>
 
+          {/* Mobile: watch-video sits under the primary CTA so it's reachable on phones too. */}
+          <div className="mt-unit-4 lg:hidden">
+            <WatchVideoButton />
+          </div>
+
           <div className="mt-unit-8 hidden flex-wrap items-center gap-unit-4 lg:flex">
             <Button
               asChild
@@ -52,7 +58,7 @@ export async function HeroSection() {
             >
               <Link href="/contact">{t("hero.scheduleDemo")}</Link>
             </Button>
-            {/* Watch-video CTA hidden until the replacement reel is ready. */}
+            <WatchVideoButton />
           </div>
 
           <div className="mt-unit-6 hidden w-full items-center gap-unit-4 lg:flex">

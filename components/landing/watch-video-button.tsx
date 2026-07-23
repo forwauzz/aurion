@@ -34,11 +34,17 @@ export function WatchVideoButton() {
           </DialogDescription>
         </DialogHeader>
 
-        {/* eslint-disable-next-line jsx-a11y/media-has-caption -- silent b-roll, no spoken audio */}
+        {/*
+          eslint-disable-next-line jsx-a11y/media-has-caption
+          preload="none" + mount-on-open (Radix only renders DialogContent when
+          open) means the 24 MB file is fetched on click, never on page load.
+        */}
         <video
           controls
           autoPlay
           playsInline
+          preload="none"
+          poster={SITE.heroVideoPoster}
           className="w-full rounded-lg border border-outline-variant/30"
         >
           <source src={SITE.heroVideo} type="video/mp4" />
