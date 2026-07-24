@@ -16,6 +16,8 @@ export const SITE = {
   productName: "PeriTwin",
   assistantName: "Peri",
   email: "contact@aurion.health",
+  /** Physician portal (external app, separate domain). Opens in a new tab. */
+  physicianPortalUrl: "https://portal.peritwin.com",
   bookDemoMailto:
     "mailto:contact@aurion.health?subject=Request%20a%20demo%20%E2%80%94%20PeriTwin",
   contactSalesMailto:

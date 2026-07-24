@@ -8,12 +8,20 @@ import { useState } from "react"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
+import { SITE } from "@/lib/site"
 
+/** In-page section anchors (kept alongside the page menu). */
 const SECTIONS = [
   { href: "#continuum", key: "continuum" },
   { href: "#platform", key: "platform" },
   { href: "#workbench", key: "workbench" },
   { href: "#colleague", key: "colleague" },
+] as const
+
+/** Page menu — Partners and Pilots; Physician portal and Contact us render distinctly. */
+const PAGE_LINKS = [
+  { href: "/partners", key: "partners" },
+  { href: "/pilots", key: "pilots" },
 ] as const
 
 export function LandingHeader() {
@@ -41,8 +49,8 @@ export function LandingHeader() {
           />
         </Link>
 
-        {/* Section nav — desktop */}
-        <nav className="hidden items-center gap-unit-8 lg:flex">
+        {/* Section anchors — appear at xl so they don't crowd the page menu */}
+        <nav className="hidden items-center gap-unit-6 xl:flex">
           {SECTIONS.map((section) => (
             <a
               key={section.key}
@@ -55,13 +63,35 @@ export function LandingHeader() {
         </nav>
 
         <div className="flex items-center gap-unit-4">
+          {/* Page menu — desktop */}
+          <nav className="hidden items-center gap-unit-6 lg:flex">
+            {PAGE_LINKS.map((link) => (
+              <Link
+                key={link.key}
+                href={link.href}
+                className="font-mono text-[14px] font-medium tracking-tight text-on-surface-variant transition-colors hover:text-primary"
+              >
+                {t(`nav.${link.key}`)}
+              </Link>
+            ))}
+            {/* Physician portal — purple outline so it stands out; external app */}
+            <a
+              href={SITE.physicianPortalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border-[1.5px] border-secondary px-unit-4 py-unit-2 font-mono text-[14px] font-medium text-secondary transition-colors hover:bg-secondary/5"
+            >
+              {t("nav.physicianPortal")}
+            </a>
+          </nav>
+
           <LanguageSwitcher />
 
           <Button
             asChild
             className="hidden h-11 rounded-lg bg-secondary px-unit-6 font-mono text-[14px] font-medium text-on-secondary transition-all hover:bg-secondary/90 active:scale-95 sm:inline-flex"
           >
-            <Link href="/contact">{t("nav.requestDemo")}</Link>
+            <Link href="/contact">{t("nav.contact")}</Link>
           </Button>
 
           {/* Mobile menu toggle */}
@@ -95,12 +125,39 @@ export function LandingHeader() {
                 </a>
               </li>
             ))}
-            <li className="mt-unit-2 flex flex-col gap-unit-2 border-t border-outline-variant/30 pt-unit-4">
+
+            {/* Page menu */}
+            <li className="mt-unit-2 border-t border-outline-variant/30 pt-unit-4" />
+            {PAGE_LINKS.map((link) => (
+              <li key={link.key}>
+                <Link
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block rounded-lg px-unit-4 py-unit-3 font-mono text-[15px] text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary"
+                >
+                  {t(`nav.${link.key}`)}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a
+                href={SITE.physicianPortalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="block rounded-lg border-[1.5px] border-secondary px-unit-4 py-unit-3 font-mono text-[15px] font-medium text-secondary transition-colors hover:bg-secondary/5"
+              >
+                {t("nav.physicianPortal")}
+              </a>
+            </li>
+            <li className="mt-unit-2 flex flex-col gap-unit-2 pt-unit-2">
               <Button
                 asChild
-                className="h-12 rounded-lg bg-secondary font-mono text-[15px] font-medium text-on-secondary hover:bg-secondary/90 sm:hidden"
+                className="h-12 rounded-lg bg-secondary font-mono text-[15px] font-medium text-on-secondary hover:bg-secondary/90"
               >
-                <Link href="/contact">{t("nav.requestDemo")}</Link>
+                <Link href="/contact" onClick={() => setMenuOpen(false)}>
+                  {t("nav.contact")}
+                </Link>
               </Button>
             </li>
           </ul>
